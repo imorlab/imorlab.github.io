@@ -102,21 +102,21 @@ const buttonsRef = ref(null)
 const fullText = ref('')
 const phrases = {
   es: {
-    base: 'Me apasiona el universo de',
+    base: 'Construyo',
     variations: [
-      ' la programación web',
-      'l diseño web',
-      'l desarrollo web',
-      ' la tecnología en general'
+      ' plataformas con venta de entradas',
+      ' pagos online con Redsys',
+      ' paneles de gestión a medida',
+      ' a diario con agentes de código'
     ]
   },
   en: {
-    base: 'I love the universe of',
+    base: 'I build',
     variations: [
-      ' web programming',
-      ' web design',
-      ' web development',
-      ' technology in general'
+      ' platforms with ticket sales',
+      ' online payments with Redsys',
+      ' custom management panels',
+      ' with coding agents every day'
     ]
   }
 }

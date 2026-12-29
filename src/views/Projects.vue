@@ -1,7 +1,7 @@
 <template>
   <section aria-labelledby="projects-title" class="min-h-[calc(100vh-4rem)] py-16">
     <div class="text-center mb-12">
-      <h1 id="projects-title" class="text-3xl md:text-4xl font-bold text-accent mb-4"><span class="text-white">Mis </span>{{ $t('projects.title') }}</h1>
+      <h1 id="projects-title" class="text-3xl md:text-4xl font-bold text-accent mb-4"><span class="text-gray-500 dark:text-gray-100">{{ $t('projects.title_first') }}</span> {{ $t('projects.title') }}</h1>
     </div>
 
     <!-- Proyectos Principales (primeros 3) -->
@@ -63,7 +63,7 @@
                 data-track="project_visit"
                 :data-track-project-id="project.id"
                 :data-track-project-name="project.title"
-                class="inline-block bg-transparent border border-accent hover:bg-accent hover:border-accent dark:hover:border-accent hover:text-gray-300 dark:hover:text-gray-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-lg"
+                class="inline-block bg-transparent border border-accent hover:bg-accent hover:border-accent dark:hover:border-accent hover:text-gray-300 dark:hover:text-gray-700 text-gray-800 dark:text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-lg"
               >
                 {{ $t('projects.visitSite') }}
               </a>
@@ -94,8 +94,8 @@
           class="group bg-gray-800/10 dark:bg-gray-500/10 rounded-xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:scale-[1.02] transform cursor-pointer"
           @click="goToProjectDetail(project.id)"
         >
-          <!-- Browser Screenshot para proyectos 3, 4, 5 -->
-          <div v-if="[3, 4, 5].includes(project.id)" class="relative w-full p-4 pb-0">
+          <!-- Browser Screenshot para proyectos 1, 4, 5 -->
+          <div v-if="[1, 4, 5].includes(project.id)" class="relative w-full p-4 pb-0">
             <div class="browser-screenshot relative rounded-xl overflow-hidden shadow-xl">
               <!-- Browser bar -->
               <div class="bg-gray-100 dark:bg-gray-800 px-4 py-2.5 flex items-center gap-2">
@@ -234,7 +234,7 @@ onMounted(() => {
     delay: 0.5
   })
 
-  // Animación browser screenshots (proyectos 3, 4, 5)
+  // Animación browser screenshots (proyectos 1, 4, 5)
   gsap.from('.browser-screenshot', {
     y: 20,
     opacity: 0,

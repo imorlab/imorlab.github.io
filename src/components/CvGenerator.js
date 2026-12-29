@@ -196,13 +196,13 @@ export const generateCV = async (data, { t: i18n }) => {
     // Resetear posición Y para la columna derecha
     yPos = startY + styles.sectionTitle.fontSize * 1;
 
-    // Procesar contenido de la columna derecha (Soft Skills)
+    // Procesar contenido de la columna derecha (idiomas)
     if (Array.isArray(rightContent)) {
       // Fondo blanco para el título
       pdf.setFillColor(...colors.background);
       pdf.rect(rightColumnX, yPos - 2, rightColumnWidth, 8, 'F');
 
-      // Título de Soft Skills
+      // Título de idiomas
       addText(rightTitle, { 
         ...styles.subheader, 
         fontSize: 12,
@@ -210,7 +210,7 @@ export const generateCV = async (data, { t: i18n }) => {
       }, rightColumnX, rightColumnWidth);
       yPos += 3;
 
-      // Lista de soft skills
+      // Lista de idiomas
       rightContent.forEach(skill => {
         addText(skill, {
           ...styles.small,
@@ -267,6 +267,8 @@ export const generateCV = async (data, { t: i18n }) => {
   
   // Añadir enlaces (ajustados al mismo ancho que el texto)
   const socialLinks = [
+    { label: 'Email', url: 'i13morenolabrador@gmail.com' },
+    { label: i18n('about.cv_phone'), url: '672 66 87 67' },
     { label: 'Portfolio', url: 'https://imorlab.github.io/' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/israelmorenolabrador/' },
     { label: 'GitHub', url: 'https://github.com/imorlab' }
@@ -297,6 +299,13 @@ export const generateCV = async (data, { t: i18n }) => {
   addSection(i18n('about.title'), [
     i18n('about.description'),
     i18n('about.mission')
+  ]);
+
+  // Desarrollo con agentes de IA
+  addSection(i18n('about.ai.title'), [
+    i18n('about.ai.intro'),
+    ...data.ai.steps.map((step, i) => `${i + 1}. ${step.title}: ${step.text}`),
+    i18n('about.ai.note')
   ]);
 
   // Experiencia Profesional
@@ -346,7 +355,7 @@ export const generateCV = async (data, { t: i18n }) => {
       // Habilidades utilizadas
       if (position.skills && position.skills.length > 0) {
         yPos += 2;
-        addText('Tecnologías: ' + position.skills.join(' • '), styles.small);
+        addText(`${i18n('about.cv_technologies')}: ` + position.skills.join(' • '), styles.small);
       }
     });
     yPos += 8; // Espacio consistente después de la sección
@@ -374,31 +383,28 @@ export const generateCV = async (data, { t: i18n }) => {
     yPos += 8; // Espacio consistente después de la sección
   }
 
-  // Habilidades técnicas y blandas en dos columnas
+  // Habilidades técnicas e idiomas en dos columnas
   const skillsSection = i18n('about.skills.title');
   const skillCategories = Object.entries(data.skills.categories || {})
-    .filter(([key]) => key !== 'soft')
+    .filter(([key]) => key !== 'languages')
     .map(([key, category]) => ({
       [category.title]: (category.items || []).map(item => item.name).join(' • ')
     }));
 
-  let softSkills = [];
-  if (data.skills.soft && data.skills.soft.items) {
-    softSkills = data.skills.soft.items.map(skill => `• ${skill}`);
-  }
+  const languages = data.skills.categories.languages;
 
   addTwoColumnSection(
     skillsSection,
     skillCategories,
-    data.skills.soft.title,
-    softSkills
+    languages.title,
+    languages.items.map(item => `• ${item}`)
   );
 
   // Añadir pie de página con la fecha de generación
   const date = new Date().toLocaleDateString();
   pdf.setFontSize(8);
   pdf.setTextColor(...colors.subtext);
-  pdf.text(`Generado el ${date}`, margin, pageHeight - 10);
+  pdf.text(`${i18n('about.cv_generated')} ${date}`, margin, pageHeight - 10);
 
   return pdf;
 };

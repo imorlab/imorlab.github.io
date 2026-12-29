@@ -99,46 +99,28 @@ const detectIntent = (message) => {
 
 ### 👤 **Información Personal**
 - **Nombre**: Israel Moreno
-- **Rol**: Desarrollador Web Full Stack
-- **Ubicación**: España
-- **Experiencia**: +3 años en desarrollo web
+- **Rol**: Desarrollador Full Stack
+- **Ubicación**: Sevilla
+- **Experiencia**: más de 3 años
 
 ### 💼 **Experiencia Profesional**
-- **Actual**: Web Developer en **beon. worldwide** (Mayo 2023 - Presente)
-  - Desarrollo con Laravel y PHP
-  - Integración de APIs y pasarelas de pago
-  - Gestión de proyectos multisite
-- **Anterior**: Experiencia en desarrollo web
+- **Actual**: Full Stack Developer en **beon. worldwide** (Mayo 2023 - Actualidad)
+- **Anterior**: Programador Web en prácticas en Iwan21 (Marzo - Junio 2020)
 
 ### 🛠️ **Stack Tecnológico**
-**Backend:**
-- PHP, Laravel, Livewire
-- MySQL, bases de datos relacionales
-
-**Frontend:**
-- JavaScript (ES6+), HTML5, CSS3
-- Bootstrap, Tailwind CSS
-- Vue.js (este portfolio)
-
-**Herramientas:**
-- Git, GitHub
-- Trello (gestión de proyectos)
-- Adobe XD, Photoshop (diseño)
-
-**Habilidades Blandas:**
-- Trabajo en equipo
-- Comunicación efectiva
-- Resolución de problemas
-- Metodologías ágiles (Scrum, Kanban)
+- **Backend**: Laravel (PHP), Livewire, REST APIs, Supabase, MySQL, PostgreSQL
+- **Frontend**: React, Next.js, Vue.js, Tailwind CSS, JavaScript (ES6+)
+- **Pagos e infraestructura**: Redsys, Git, GitHub, Plesk, Cloudflare, Coolify
+- **IA**: Claude Code (multiagente), API de OpenAI
 
 ### 🚀 **Proyectos Destacados**
-1. **Multisite Web** - beon. Entertainment
-2. **Landing Page** - Finca Alfoliz Origen
-3. **Landing Page** - CTX Tech Experience
+1. CTx Tech Experience Hub
+2. PopStars Madrid
+3. ZigZag Expo Retail
 
-### 🎓 **Educación y Formación**
+### 🎓 **Educación e Idiomas**
 - **Ciclo Formativo de Grado Superior** - Desarrollo de Aplicaciones Web (Cesur, 2020)
-- **Acceso a la Universidad** - U.N.E.D. (2017)
+- Español nativo; inglés para lectura de documentación técnica
 
 ### 📧 **Información de Contacto**
 - Cómo contactar con Israel
@@ -256,23 +238,17 @@ const generateResponse = async (message, language = 'es') => {
 - "¿Qué tecnologías maneja?"
 - "¿Puedes mostrarme sus proyectos?"
 - "¿Cómo puedo contactar con él?"
-- "¿Trabaja con metodologías ágiles?"
+- "¿Cómo trabaja con agentes de IA?"
 - "¿Dónde está su GitHub?"
 
 ### 🎯 **Ejemplos de Respuestas**
 ```markdown
-## Experiencia Profesional de Israel
+**Full Stack Developer en beon. worldwide**
+Mayo 2023 - Actualidad · Sevilla (Híbrido)
 
-Israel cuenta con más de 3 años de experiencia como Desarrollador Web Full Stack, 
-actualmente trabajando en beon. worldwide donde desarrolla aplicaciones web con 
-Laravel y gestiona integraciones complejas de APIs.
-
-### Responsabilidades Actuales:
-- Desarrollo de aplicaciones web con Laravel
-- Integración de APIs y pasarelas de pago
-- Gestión de proyectos multisite
-
-**¿Te interesa conocer más sobre algún proyecto específico o habilidad técnica?**
+• Webs y plataformas para eventos, entretenimiento y clientes corporativos
+• Despliegue y mantenimiento en producción
+• Integración de la API de OpenAI en flujos de trabajo internos
 ```
 
 ---

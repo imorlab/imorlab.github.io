@@ -58,7 +58,7 @@
               {{ $t('about.skills.title') }}
             </h2>
             <div class="space-y-4">
-              <div v-for="(category, key) in Object.entries(skillsCategories).filter(([k]) => k !== 'soft')" :key="key"
+              <div v-for="(category, key) in Object.entries(skillsCategories).filter(([k]) => k !== 'languages')" :key="key"
                 class="bg-primary/5 rounded-lg p-4 hover:border hover:border-accent transition-ease-in-out duration-300">
                 <h3 class="font-semibold text-accent flex items-center gap-2 mb-3">
                   <Icon :icon="category[1].icon" class="w-6 h-6" />
@@ -86,15 +86,15 @@
                 </div>
               </div>
             </div>
-            <!-- Soft Skills Section -->
-            <div v-if="skillsCategories.soft" class="mt-6">
+            <!-- Languages Section -->
+            <div v-if="skillsCategories.languages" class="mt-6">
               <div class="bg-primary/5 rounded-lg p-4 hover:border hover:border-accent transition-ease-in-out duration-300">
                 <h3 class="font-semibold text-accent flex items-center gap-2 mb-3">
-                  <Icon :icon="skillsCategories.soft.icon" class="w-6 h-6" />
-                  {{ skillsCategories.soft.title }}
+                  <Icon :icon="skillsCategories.languages.icon" class="w-6 h-6" />
+                  {{ skillsCategories.languages.title }}
                 </h3>
                 <div class="flex flex-wrap gap-2">
-                  <span v-for="(item, i) in skillsCategories.soft.items" :key="i" 
+                  <span v-for="(item, i) in skillsCategories.languages.items" :key="i" 
                     class="px-3 py-1.5 bg-primary/20 rounded-full text-sm text-gray-500 dark:text-gray-300 hover:bg-primary/700 transition-colors duration-300 cursor-default">
                     {{ item }}
                   </span>
@@ -108,38 +108,34 @@
         <div class="space-y-8 text-start">
           <!-- Experience Stats -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-primary/40 backdrop-blur-sm rounded-lg p-2 py-6 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
+            <div v-for="key in STAT_KEYS" :key="key"
+              class="bg-primary/40 backdrop-blur-sm rounded-lg p-2 py-6 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
               <div class="flex flex-col items-center">
                 <span class="text-3xl font-bold text-highlight">
-                  +<NumberFlow :value="stats.years" :duration="3000" />
+                  +<NumberFlow :value="stats[key]" :locales="locale" :format="{ useGrouping: 'always' }" :duration="3000" />
                 </span>
-                <span class="text-sm text-gray-500 dark:text-gray-300 mt-2 text-center">{{ $t('about.experience.title') }}</span>
+                <span class="text-sm text-gray-500 dark:text-gray-300 mt-2 text-center">{{ $t(`about.experience.stats.${key}_label`) }}</span>
               </div>
             </div>
-            <div class="bg-primary/40 backdrop-blur-sm rounded-lg p-2 py-6 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
-              <div class="flex flex-col items-center">
-                <span class="text-3xl font-bold text-highlight">
-                  +<NumberFlow :value="stats.projects" :duration="3000" />
-                </span>
-                <span class="text-sm text-gray-500 dark:text-gray-300 mt-2 text-center">{{ $t('about.experience.stats.projects_label') }}</span>
-              </div>
-            </div>
-            <div class="bg-primary/40 backdrop-blur-sm rounded-lg px-2 py-6 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
-              <div class="flex flex-col items-center">
-                <span class="text-3xl font-bold text-highlight">
-                  +<NumberFlow :value="stats.technologies" :duration="3000" />
-                </span>
-                <span class="text-sm text-gray-500 dark:text-gray-300 mt-2 text-center">{{ $t('about.experience.stats.technologies_label') }}</span>
-              </div>
-            </div>
-            <div class="bg-primary/40 backdrop-blur-sm rounded-lg px-2 py-6 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
-              <div class="flex flex-col items-center">
-                <span class="text-3xl font-bold text-highlight">
-                  +<NumberFlow :value="stats.development" :duration="3000" />
-                </span>
-                <span class="text-sm text-gray-500 dark:text-gray-300 mt-2 text-center">{{ $t('about.experience.stats.development_label') }}</span>
-              </div>
-            </div>
+          </div>
+
+          <!-- AI Workflow -->
+          <div class="bg-primary/40 backdrop-blur-sm rounded-lg p-8 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300">
+            <h2 class="text-2xl text-gray-500 dark:text-gray-100 font-semibold mb-6 flex items-center gap-3">
+              <Icon icon="heroicons:cpu-chip" class="w-6 h-6 flex-shrink-0 text-accent" />
+              {{ $t('about.ai.title') }}
+            </h2>
+            <p class="text-gray-500 dark:text-gray-100 mb-6">{{ $t('about.ai.intro') }}</p>
+            <ol class="space-y-4">
+              <li v-for="(step, index) in aiSteps" :key="index" class="flex items-start gap-4">
+                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-accent/20 text-accent font-semibold flex items-center justify-center">{{ index + 1 }}</span>
+                <div>
+                  <h3 class="font-semibold text-accent">{{ step.title }}</h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-300">{{ step.text }}</p>
+                </div>
+              </li>
+            </ol>
+            <p class="text-sm text-gray-500 dark:text-gray-300 mt-6">{{ $t('about.ai.note') }}</p>
           </div>
 
           <!-- Professional Experience -->
@@ -235,7 +231,6 @@ usePageMeta('about', '/about')
 import { Icon } from '@iconify/vue'
 import { useI18n } from 'vue-i18n'
 import LivewireIcon from '../components/icons/LivewireIcon.vue'
-import MediaEncoderIcon from '../components/icons/MediaEncoderIcon.vue'
 import { computed, onMounted, markRaw, ref } from 'vue'
 import { useTheme } from '../composables/theme'
 import NumberFlow from '@number-flow/vue'
@@ -245,8 +240,7 @@ const { t, locale, messages } = useI18n()
 
 // Registramos los componentes de iconos para uso dinámico
 const components = {
-  LivewireIcon: markRaw(LivewireIcon),
-  MediaEncoderIcon: markRaw(MediaEncoderIcon)
+  LivewireIcon: markRaw(LivewireIcon)
 }
 
 const educationItems = computed(() => {
@@ -259,6 +253,10 @@ const skillsCategories = computed(() => {
 
 const experiencePositions = computed(() => {
   return messages.value[locale.value].about.experience.positions || []
+})
+
+const aiSteps = computed(() => {
+  return messages.value[locale.value].about.ai.steps || []
 })
 
 const { isDark } = useTheme()
@@ -297,46 +295,8 @@ const streakStatsUrl = computed(() => {
   return `https://streak-stats.vercel.app?user=imorlab&theme=dark&hide_border=true&background=ffffff00&ring=${accentColor.value}&fire=${accentColor.value}&currStreakLabel=${accentColor.value}&stroke=${isDark.value ? 'ffffff' : '6B7280'}&sideLabels=${isDark.value ? 'ffffff' : '6B7280'}&currStreakNum=${isDark.value ? 'ffffff' : '6B7280'}&sideNums=${isDark.value ? 'ffffff' : '6B7280'}&dates=${isDark.value ? 'ffffff' : '6B7280'}`
 })
 
-const stats = ref({
-  years: 0,
-  projects: 0,
-  technologies: 0,
-  development: 0
-})
-
-const fetchGithubContributions = async () => {
-  try {
-    // Usamos github-contributions-api.jogruber.de que proporciona datos JSON públicos y soporta CORS
-    const response = await fetch('https://github-contributions-api.jogruber.de/v4/imorlab')
-    
-    if (!response.ok) {
-      throw new Error(`Contributions API responded with status: ${response.status}`)
-    }
-    
-    const data = await response.json()
-    
-    if (data && data.total) {
-      // Sumar los totales por año (excluyendo 'lastYear' que es un periodo móvil)
-      let totalCommits = 0
-      
-      Object.entries(data.total).forEach(([year, count]) => {
-        // Solo sumar si la clave es un año numérico (ignorar 'lastYear')
-        if (!isNaN(year)) {
-          totalCommits += count
-        }
-      })
-      
-      if (totalCommits > 0) {
-        stats.value.development = totalCommits
-      }
-    }
-    
-  } catch (error) {
-    console.error('Error fetching GitHub contributions:', error)
-    // Si hay error, usar el valor por defecto de las traducciones
-    stats.value.development = Number(t('about.experience.stats.development').replace('+', ''))
-  }
-}
+const STAT_KEYS = ['years', 'tickets', 'diners', 'leads']
+const stats = ref(Object.fromEntries(STAT_KEYS.map((key) => [key, 0])))
 
 const generateAndDownloadCV = async () => {
   try {
@@ -346,14 +306,13 @@ const generateAndDownloadCV = async () => {
         items: educationItems.value
       },
       skills: {
-        categories: skillsCategories.value,
-        soft: {
-          title: messages.value[locale.value].about.skills.categories.soft.title,
-          items: messages.value[locale.value].about.skills.categories.soft.items
-        }
+        categories: skillsCategories.value
       },
       experience: {
         positions: experiencePositions.value
+      },
+      ai: {
+        steps: aiSteps.value
       }
     }
 
@@ -370,15 +329,9 @@ const generateAndDownloadCV = async () => {
 onMounted(() => {
   // Simular un pequeño retraso para la animación
   setTimeout(() => {
-    stats.value = {
-      years: Number(t('about.experience.stats.years').replace('+', '')),
-      projects: Number(t('about.experience.stats.projects').replace('+', '')),
-      technologies: Number(t('about.experience.stats.technologies').replace('+', '')),
-      development: Number(t('about.experience.stats.development').replace('+', ''))
-    }
-    
-    // Obtener las contribuciones reales de GitHub
-    fetchGithubContributions()
+    stats.value = Object.fromEntries(
+      STAT_KEYS.map((key) => [key, Number(t(`about.experience.stats.${key}`).replace('+', ''))])
+    )
   }, 500)
 })
 </script>

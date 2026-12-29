@@ -21,20 +21,20 @@
   },
   "meta": {
     "home": {
-      "title": "Israel Moreno – Desarrollador Web Full Stack",
-      "description": "Israel Moreno, desarrollador web full stack en Sevilla especializado en Laravel, PHP y Vue.js. Descubre quién soy, mis proyectos y cómo contactarme."
+      "title": "Israel Moreno – Desarrollador Full Stack",
+      "description": "Israel Moreno, desarrollador full stack en Sevilla. Plataformas de eventos con venta de entradas y pago con Redsys, y trabajo diario con agentes de código (Claude Code)."
     },
     "about": {
-      "title": "Sobre mí – Israel Moreno · Desarrollador Web Full Stack",
-      "description": "Conoce a Israel Moreno: más de 3 años de experiencia como desarrollador web con Laravel, PHP, JavaScript y Vue.js. Formación, experiencia profesional y habilidades técnicas."
+      "title": "Sobre mí – Israel Moreno · Desarrollador Full Stack",
+      "description": "Israel Moreno: más de 3 años construyendo y manteniendo webs y plataformas en producción con Laravel, React y Supabase, con un flujo multiagente en Claude Code."
     },
     "projects": {
-      "title": "Proyectos – Israel Moreno · Desarrollador Web Full Stack",
-      "description": "Proyectos web desarrollados por Israel Moreno: aplicaciones con Laravel, Vue.js, React y Supabase, integraciones con IA y pasarelas de pago."
+      "title": "Proyectos – Israel Moreno · Desarrollador Full Stack",
+      "description": "Proyectos de Israel Moreno: CTx Tech Experience Hub, PopStars Madrid y ZigZag Expo Retail, plataformas con pago online hechas en solitario y desde cero."
     },
     "contact": {
-      "title": "Contacto – Israel Moreno · Desarrollador Web Full Stack",
-      "description": "Contacta con Israel Moreno, desarrollador web full stack en Sevilla. Formulario de contacto, LinkedIn y GitHub para colaborar en tu próximo proyecto web."
+      "title": "Contacto – Israel Moreno · Desarrollador Full Stack",
+      "description": "Contacta con Israel Moreno, desarrollador full stack en Sevilla. Formulario de contacto, LinkedIn y GitHub."
     }
   },
   "askAi": {
@@ -45,8 +45,8 @@
   },
   "home": {
     "greeting": "¡Hola! Soy",
-    "role": "Desarrollador Web Full Stack",
-    "description": "Me apasiona el universo de la programación web, el diseño y desarrollo web y la tecnología en general.",
+    "role": "Desarrollador Full Stack · Plataformas con pagos y desarrollo con agentes de IA",
+    "description": "Construyo plataformas de eventos con venta de entradas y pago online.",
     "cta": "Conóceme más",
     "contact": "Contactar"
   },
@@ -54,10 +54,32 @@
     "title": "Sobre Mí",
     "title_first": "Sobre",
     "title_second": "Mí",
-    "intro": "¡Hola! Soy Israel Moreno, desarrollador web Full Stack con sede en España.",
-    "description": "Desarrollador Web Full Stack con más de 3 años de experiencia liderando la creación de plataformas de alto rendimiento y productos digitales. Especializado en el desarrollo ágil mediante stacks modernos (React, Next.js y Supabase) y arquitecturas robustas en Laravel (PHP).",
-    "mission": "Mi enfoque actual integra herramientas de Inteligencia Artificial (AI-driven development) para maximizar la velocidad de entrega, optimizar la limpieza del código y garantizar un rendimiento extremo (100% Core Web Vitals). Experto en pasarelas de pago, integraciones complejas de APIs (incluyendo OpenAI) y automatización de procesos.",
+    "intro": "¡Hola! Soy Israel Moreno, desarrollador full stack en Sevilla.",
+    "description": "Desarrollador full stack con más de 3 años construyendo y manteniendo en producción webs y plataformas para eventos y clientes de beon. worldwide. He desarrollado en solitario y desde cero plataformas de eventos con venta de entradas online y pago con Redsys.",
+    "mission": "Trabajo a diario con agentes de código (Claude Code) en un flujo multiagente: descompongo el trabajo, lo delego en agentes y reviso el resultado antes de desplegar.",
+    "ai": {
+      "title": "Desarrollo con agentes de IA",
+      "intro": "Uso Claude Code a diario con una arquitectura multiagente. Así pasa una tarea de la petición a la entrega:",
+      "steps": [
+        {
+          "title": "Descompongo",
+          "text": "Divido el trabajo en tareas acotadas antes de delegar nada."
+        },
+        {
+          "title": "Delego",
+          "text": "Un orquestador reparte cada tarea entre subagentes según el tipo de trabajo: arquitectura y seguridad, interfaz o tareas mecánicas."
+        },
+        {
+          "title": "Verifico",
+          "text": "El orquestador comprueba el resultado antes de entregarlo y yo lo reviso antes de desplegar."
+        }
+      ],
+      "note": "También he integrado la API de OpenAI en flujos de trabajo internos."
+    },
     "download_cv": "Descargar CV",
+    "cv_phone": "Teléfono",
+    "cv_technologies": "Tecnologías",
+    "cv_generated": "Generado el",
     "education": {
       "title": "Educación",
       "items": [
@@ -65,14 +87,7 @@
           "degree": "Ciclo Formativo de Grado Superior",
           "field": "Desarrollo de Aplicaciones Web",
           "school": "Cesur",
-          "period": "2020",
-          "skills": "Desarrollo web, JSON y tecnologías web modernas"
-        },
-        {
-          "degree": "Acceso a la Universidad",
-          "field": "Prueba de acceso a la Universidad",
-          "school": "Universidad Nacional de Educación a Distancia - U.N.E.D.",
-          "period": "2015"
+          "period": "2020"
         }
       ]
     },
@@ -80,47 +95,49 @@
       "title": "Experiencia Profesional",
       "stats": {
         "years": "3+",
-        "projects": "20+",
-        "technologies": "15+",
-        "development": "3000+",
-        "years_label": "Años",
-        "projects_label": "Proyectos",
-        "technologies_label": "Tecnologías",
-        "development_label": "Commits"
+        "tickets": "7000+",
+        "diners": "1400+",
+        "leads": "460+",
+        "years_label": "Años de experiencia",
+        "tickets_label": "Entradas emitidas en CTx",
+        "diners_label": "Comensales en grupos de PopStars",
+        "leads_label": "Leads captados en ZigZag"
       },
       "positions": [
         {
           "role": "Full Stack Developer",
           "company": "beon. worldwide",
           "period": "Mayo 2023 - Actualidad",
-          "location": "Sevilla, Andalucía, España (Híbrido)",
+          "location": "Sevilla (Híbrido)",
           "type": "Jornada completa",
           "responsibilities": [
-            "Ingeniería de Software: Dirección técnica y desarrollo de plataformas web escalables y de alta disponibilidad utilizando Laravel, React y Vue.js.",
-            "Optimización e IA: Integración avanzada de modelos de OpenAI para la automatización de flujos de trabajo internos y personalización de la experiencia de usuario.",
-            "Arquitectura de Datos y Seguridad: Diseño e implementación de bases de datos relacionales complejas y configuración de pasarelas de pago seguras para transacciones globales.",
-            "Rendimiento Frontend: Desarrollo de interfaces dinámicas y ultra-rápidas optimizando la arquitectura de componentes para cumplir con los estándares más exigentes de rendimiento."
+            "Webs y plataformas para eventos, entretenimiento y clientes corporativos: base de datos, backend, frontend y pagos.",
+            "Despliegue y mantenimiento en producción: Plesk con Git, Supabase, Cloudflare y Coolify.",
+            "Integración de la API de OpenAI en flujos de trabajo internos."
           ],
           "skills": [
-            "React",
             "Laravel",
+            "React",
             "Supabase",
-            "JavaScript",
             "MySQL",
-            "API Integration",
-            "GitHub"
+            "Redsys",
+            "Claude Code",
+            "API de OpenAI"
           ]
         },
         {
           "role": "Programador Web",
           "company": "Iwan21",
           "period": "Marzo 2020 - Junio 2020",
-          "location": "Sevilla, Andalucía, España",
+          "location": "Sevilla",
           "type": "Prácticas",
           "responsibilities": [
-            "Desarrollo y mantenimiento de aplicaciones web con PHP, JavaScript y MySQL.",
-            "Maquetación web utilizando HTML, CSS, Bootstrap.",
-            "Manejo y optimización de datos en formatos XML y JSON."
+            "Desarrollo web con PHP, JavaScript y MySQL."
+          ],
+          "skills": [
+            "PHP",
+            "JavaScript",
+            "MySQL"
           ]
         }
       ]
@@ -131,6 +148,36 @@
     "skills": {
       "title": "Habilidades",
       "categories": {
+        "backend": {
+          "title": "Backend",
+          "icon": "heroicons:server",
+          "items": [
+            {
+              "name": "Laravel (PHP)",
+              "icon": "devicon:laravel"
+            },
+            {
+              "name": "Livewire",
+              "component": "LivewireIcon"
+            },
+            {
+              "name": "REST APIs",
+              "icon": "mdi:api"
+            },
+            {
+              "name": "Supabase",
+              "icon": "devicon:supabase"
+            },
+            {
+              "name": "MySQL",
+              "icon": "devicon:mysql"
+            },
+            {
+              "name": "PostgreSQL",
+              "icon": "devicon:postgresql"
+            }
+          ]
+        },
         "frontend": {
           "title": "Frontend",
           "icon": "heroicons:computer-desktop",
@@ -144,68 +191,26 @@
               "icon": "simple-icons:nextdotjs"
             },
             {
-              "name": "JavaScript (ES6+)",
-              "icon": "devicon:javascript"
+              "name": "Vue.js",
+              "icon": "devicon:vuejs"
             },
             {
               "name": "Tailwind CSS",
               "icon": "devicon:tailwindcss"
             },
             {
-              "name": "Vue.js",
-              "icon": "devicon:vuejs"
-            },
-            {
-              "name": "HTML5",
-              "icon": "devicon:html5"
-            },
-            {
-              "name": "CSS3",
-              "icon": "devicon:css3"
-            },
-            {
-              "name": "Bootstrap",
-              "icon": "devicon:bootstrap"
+              "name": "JavaScript (ES6+)",
+              "icon": "devicon:javascript"
             }
           ]
         },
-        "backend": {
-          "title": "Backend y BBDD",
-          "icon": "heroicons:server",
+        "payments": {
+          "title": "Pagos e infraestructura",
+          "icon": "heroicons:credit-card",
           "items": [
             {
-              "name": "Supabase",
-              "icon": "devicon:supabase"
-            },
-            {
-              "name": "Laravel (PHP)",
-              "icon": "devicon:laravel"
-            },
-            {
-              "name": "MySQL",
-              "icon": "devicon:mysql"
-            },
-            {
-              "name": "PostgreSQL",
-              "icon": "devicon:postgresql"
-            },
-            {
-              "name": "Livewire",
-              "component": "LivewireIcon"
-            },
-            {
-              "name": "REST APIs",
-              "icon": "mdi:api"
-            }
-          ]
-        },
-        "methodology": {
-          "title": "Metodología e IA",
-          "icon": "heroicons:cpu-chip",
-          "items": [
-            {
-              "name": "AI-Driven Development",
-              "icon": "heroicons:sparkles"
+              "name": "Redsys",
+              "icon": "heroicons:credit-card"
             },
             {
               "name": "Git",
@@ -217,43 +222,39 @@
               "darkIcon": "mdi:github-dark"
             },
             {
-              "name": "Trello",
-              "icon": "devicon:trello"
+              "name": "Plesk",
+              "icon": "simple-icons:plesk"
             },
             {
-              "name": "Automatizaciones",
-              "icon": "heroicons:bolt"
+              "name": "Cloudflare",
+              "icon": "devicon:cloudflare"
+            },
+            {
+              "name": "Coolify",
+              "icon": "simple-icons:coolify"
             }
           ]
         },
-        "design": {
-          "title": "Diseño / UX / Vídeo",
-          "icon": "heroicons:paint-brush",
+        "ai": {
+          "title": "IA",
+          "icon": "heroicons:cpu-chip",
           "items": [
             {
-              "name": "Adobe XD",
-              "icon": "simple-icons:adobexd"
+              "name": "Claude Code (multiagente)",
+              "icon": "simple-icons:claude"
             },
             {
-              "name": "Photoshop",
-              "icon": "simple-icons:adobephotoshop"
-            },
-            {
-              "name": "Adobe Media Encoder",
-              "component": "MediaEncoderIcon"
+              "name": "API de OpenAI",
+              "icon": "simple-icons:openai"
             }
           ]
         },
-        "soft": {
-          "title": "Habilidades Blandas",
-          "icon": "heroicons:user-group",
+        "languages": {
+          "title": "Idiomas",
+          "icon": "heroicons:language",
           "items": [
-            "Trabajo en equipo",
-            "Comunicación efectiva",
-            "Resolución de problemas",
-            "Adaptabilidad",
-            "Gestión del tiempo",
-            "Aprendizaje continuo"
+            "Español: nativo",
+            "Inglés: lectura de documentación técnica"
           ]
         }
       }
@@ -274,6 +275,7 @@
     "tools": "Herramientas"
   },
   "projects": {
+    "title_first": "Mis",
     "title": "Proyectos",
     "viewMore": "Ver más",
     "viewLess": "Ver menos",
@@ -295,28 +297,64 @@
     "viewAllProjects": "Ver todos los proyectos",
     "list": [
       {
+        "id": 2,
+        "company": "CTx Tech Experience Hub",
+        "title": "Plataforma de Congreso con Venta de Entradas",
+        "description": "Web pública bilingüe, venta de entradas con pago por Redsys y panel de gestión propio para CTx, congreso tecnológico y de networking en Sevilla. Hecha en solitario y desde cero, con más de 7.000 entradas emitidas.",
+        "url": "https://ctx-tech.com/",
+        "long_description": "CTx Tech Experience Hub es un congreso tecnológico y de networking celebrado en Sevilla el 19 y 20 de marzo de 2026, organizado por beon. worldwide y Vess Digital.",
+        "long_description_2": "Desarrollé la plataforma en solitario y desde cero con Laravel: la web pública, la venta de entradas con pago por Redsys y el panel desde el que se gestiona el evento. Ha emitido más de 7.000 entradas.",
+        "long_description_3": "La parte técnica más exigente fue la integración con Redsys: firma HMAC-SHA256 de los parámetros, envío POST con redirección al TPV (tarjeta y Bizum), validación de la firma de respuesta, notificación asíncrona del banco y estados del pedido (pendiente, pagado, fallido) con idempotencia para no procesar un pago dos veces.",
+        "details": [
+          "Entradas en 5 modalidades: CTX Experience, CTX Experience VIP, Pase Startup, Acceso Corporate y Pase Inversores.",
+          "Checkout en dos pasos con Livewire: entradas filtrables por perfil de asistente, carrito en tiempo real, códigos promocionales y cálculo de IVA en servidor.",
+          "Pago con Redsys (tarjeta y Bizum): firma HMAC-SHA256, notificación asíncrona y estados de pedido con idempotencia.",
+          "Facturación: distinción entre recibo simplificado y factura completa con NIF/CIF, con emails y plantillas PDF diferenciados tras el pago.",
+          "Panel de gestión de la venta: dashboard de entradas, tickets, descarga de facturas, promociones y control de acceso por QR.",
+          "Panel de gestión del contenido: agenda, side-events, actualidad, speakers, comité asesor y partners, además de leads y usuarios.",
+          "Web pública en español e inglés, con slugs localizados (/es/entradas, /en/tickets): programa, ponentes, eventos paralelos, noticias y galería.",
+          "Formularios de prensa, voluntariado y partners, y alta en la newsletter.",
+          "Galería con descarga ZIP bajo demanda: imágenes con carga diferida, filtrables por día y sala, y ZIP generado en servidor al vuelo.",
+          "Medición del embudo de compra: eventos de e-commerce enviados a Google Analytics 4, GTM, Meta, TikTok y LinkedIn.",
+          "Animaciones: fondo generativo WebGL, scroll con GSAP + ScrollTrigger y rotación de palabras letra a letra con Alpine.js."
+        ],
+        "technologies": [
+          "Laravel",
+          "Livewire",
+          "Alpine.js",
+          "Tailwind CSS",
+          "Redsys",
+          "GSAP",
+          "WebGL"
+        ],
+        "image": "assets/images/projects/ctx.avif"
+      },
+      {
         "id": 6,
         "company": "PopStars Madrid",
-        "title": "Plataforma de Restauración & Reservas",
-        "description": "Plataforma web full stack para PopStars Madrid (gastronomía, música y show en directo), construida con React y Supabase. Incluye sistema de reservas con validación de disponibilidad, carta dinámica, lista de espera automatizada y un panel de administración a medida.",
+        "title": "Plataforma de Reservas con Pago de Depósito",
+        "description": "Web, reservas y panel de gestión para PopStars Madrid, restaurante de cena con espectáculo. Hecha en solitario y desde cero con React y Supabase: casi 100 reservas de grupo pagadas con Redsys, más de 1.400 comensales.",
         "url": "https://popstarsmadrid.com/",
-        "long_description": "PopStars Madrid es el nuevo restaurante de moda en Madrid, donde la gastronomía se fusiona con la música en vivo y el espectáculo. Desarrollé su plataforma web completa de forma independiente como una SPA en React + Vite (con Rolldown, el nuevo bundler en Rust), usando Supabase como backend sin servidor propio (PostgreSQL, Auth, Realtime y Edge Functions) para orquestar todos los flujos de negocio: reservas de mesa, eventos corporativos, tardeo y la gestión de la carta.",
-        "long_description_2": "Tomé las decisiones de arquitectura de principio a fin. La lógica de negocio crítica vive en el servidor mediante Supabase Edge Functions, aislada del cliente, y prioricé el rendimiento (code splitting agresivo con un chunk por página y precarga anticipada de rutas) junto a una experiencia visual diferencial: una capa global de Three.js montada como elemento fijo y persistente que se renderiza de forma continua sobre toda la SPA sin destruirse entre navegaciones, integrando su ciclo de vida con React Router.",
-        "long_description_3": "Más allá de la web pública, construí un panel de administración privado con autenticación propia y automatizaciones de negocio reales. La plataforma incluye:",
+        "long_description": "PopStars Madrid es un restaurante de cena con espectáculo en Madrid. Desarrollé su plataforma en solitario y desde cero, panel incluido, con React y Supabase, y la mantengo en producción.",
+        "long_description_2": "Los grupos de más de 9 personas reservan pagando con Redsys un depósito de 10 € por persona. En unos 6 meses, desde el primer cobro en junio de 2026, han pasado por ese flujo casi 100 reservas de grupo, con más de 1.400 comensales y 14.000 € en depósitos.",
+        "long_description_3": "Es una SPA en React + Vite (con Rolldown) y Supabase como backend (PostgreSQL, Auth, Realtime y Edge Functions). La lógica de negocio crítica vive en Edge Functions, aislada del cliente. En el frontend, cada página es un chunk propio con precarga de rutas, y una capa de Three.js se mantiene montada entre navegaciones.",
         "details": [
-          "Reservas con lógica en servidor: el flujo se gestiona en una Supabase Edge Function (public-create-reservation) que evalúa la disponibilidad y, según el caso, confirma la reserva al instante o propone unirse a la lista de espera. El calendario, construido desde cero en React, solo habilita viernes, sábado y domingo y valida las fechas cerradas sincronizadas con Supabase.",
-          "Validación client-side robusta: comprueba día disponible, campos completos, formato de email, teléfono con prefijo internacional, observaciones obligatorias para grupos de +10 personas y aceptación de privacidad, con mensajes específicos por error mediante SweetAlert2.",
-          "Lista de espera con auto-promoción serverless: cuando se libera una plaza, la lógica del servidor (Edge Function / trigger de PostgreSQL) avisa automáticamente al primero de la lista, sin polling ni cron en el frontend.",
-          "Sistema de fidelización con QR de un solo uso: tras el registro de tardeo (Edge Function public-tardeo-signup) se genera un token único por usuario; el QR se renderiza en cliente y se canjea en sala con un escáner de cámara (BarcodeDetector nativo + html5-qrcode como fallback) que marca el token como usado y detecta los ya canjeados.",
-          "Panel de administración privado (/dashboard) con autenticación propia: gestión de todas las reservas y de los turnos del restaurante, escáner de QR para el canjeo y reenvío del voucher por email.",
-          "Confirmación de asistencia por WhatsApp: el cliente confirma su reserva con un solo toque desde un botón.",
-          "Carta dinámica desde Supabase: menú gestionado desde el backend con precios, descripciones y etiquetas de alérgenos, navegable mediante un carrusel de categorías (Swiper).",
-          "Experiencia visual diferencial: capa 3D persistente con Three.js y vídeo hero adaptativo según la orientación del dispositivo (vertical en móvil, horizontal en escritorio).",
-          "Marketing y rendimiento: tracking de conversiones integrado (Google Tag Manager con evento en reserva confirmada, Meta Pixel y TikTok Pixel) y SEO/Open Graph completo para un negocio de restauración."
+          "Reservas de grupo con depósito online: 10 € por persona para grupos de más de 9 comensales, cobrados con Redsys.",
+          "Reservas con lógica en servidor: una Edge Function evalúa la disponibilidad y confirma la reserva o propone la lista de espera. El calendario, hecho desde cero en React, valida las fechas cerradas sincronizadas con Supabase.",
+          "Lista de espera con promoción automática: cuando se libera una plaza, el servidor avisa al primero de la lista, sin polling ni cron en el frontend.",
+          "Facturación con filtro por fecha y concepto y exportación a CSV.",
+          "Conciliación con el banco: el número de pedido del panel coincide con el de la liquidación de Redsys.",
+          "Fidelización con QR de un solo uso: el registro de tardeo genera un token único por usuario, que se canjea en sala con un escáner de cámara (BarcodeDetector nativo, con html5-qrcode como alternativa) que detecta los ya usados.",
+          "Panel de administración con autenticación propia: analítica, reservas, WhatsApp, carta, turnos, personal, tardeo y eventos.",
+          "Confirmación de asistencia por WhatsApp: el cliente confirma su reserva desde un botón.",
+          "Carta gestionada desde Supabase, con precios, descripciones y alérgenos.",
+          "Capa 3D persistente con Three.js y vídeo de portada adaptado a la orientación del dispositivo.",
+          "Medición de conversiones con Google Tag Manager, Meta Pixel y TikTok Pixel."
         ],
         "technologies": [
           "React",
           "Supabase",
+          "Redsys",
           "Edge Functions",
           "Three.js",
           "Tailwind CSS",
@@ -327,20 +365,44 @@
         "image": "assets/images/projects/popstars.avif"
       },
       {
+        "id": 3,
+        "company": "ZigZag Expo Retail",
+        "title": "Plataforma para Feria B2B de Retail",
+        "description": "Web en 5 idiomas, venta de entradas con Redsys, plano interactivo 2D/3D de stands y panel de administración para ZigZag, feria B2B de expansión retail. Hecha en solitario y desde cero, con facturación integrada con Business Central.",
+        "url": "https://zigzagexpo.com/",
+        "long_description": "ZigZag Expo Retail es una feria B2B de expansión retail organizada por beon. worldwide y 199 Retail Podcast. Su segunda edición se celebra el 21 y 22 de abril de 2027 en el Pabellón de Convenciones de la Casa de Campo, en Madrid.",
+        "long_description_2": "Desarrollé la plataforma en solitario y desde cero con Laravel. También hice la integración de la facturación con Business Central, coordinándome directamente con el proveedor del ERP. La web ha captado más de 460 leads.",
+        "details": [
+          "Plano interactivo 2D/3D de la feria con la disponibilidad de los 47 stands de la 2ª edición, filtros por tamaño y búsqueda por expositor.",
+          "Facturación integrada con Business Central.",
+          "Venta de entradas con Redsys en 3 modalidades (Marcas y Franquiciados, Proveedores Retail y solo Fiesta), con la ZigZag Party como extra opcional.",
+          "Web pública en 5 idiomas (español, inglés, francés, italiano y portugués) con rutas por idioma.",
+          "Captación de leads: descarga del dossier y del manual de expositor, preventa, descuento de Renfe y contacto.",
+          "Panel comercial: dashboard, leads, pedidos, códigos promocionales y lector de entradas.",
+          "Panel de la feria: expositores por edición, plano de stands, encuestas a visitantes y expositores, y usuarios."
+        ],
+        "technologies": [
+          "Laravel",
+          "Redsys",
+          "Business Central"
+        ],
+        "image": "assets/images/projects/zigzag.avif"
+      },
+      {
         "id": 1,
         "company": "beon. Entertainment",
         "title": "CMS Multisite (TALL Stack)",
         "description": "Plataforma multisite a medida construida con Laravel y TALL Stack (Tailwind, Alpine.js, Livewire) que gestiona múltiples espectáculos musicales desde un único código base, cada uno con identidad visual, contenido y analítica propios. Animaciones de scroll cinematográficas con GSAP y media optimizada en AVIF.",
         "url": "https://beon-entertainment.com/",
-        "long_description": "El proyecto para beon. Entertainment consistió en el diseño y desarrollo de una plataforma web multisite para una productora teatral con múltiples musicales en cartel. El reto era que cada espectáculo funcionara como un site independiente —con su propia identidad visual, URL, idioma y contenido— manteniendo un único código base mantenible y escalable. Está construida sobre el TALL Stack (Tailwind CSS, Alpine.js, Livewire y Laravel).",
-        "long_description_2": "Como desarrollador en beon. Worldwide, desempeñé un rol central en su concepción, desarrollo y entrega, gestionando eficazmente tanto los tiempos como los recursos. Es hasta la fecha una de mis contribuciones más significativas: una arquitectura que permite lanzar un nuevo espectáculo sin duplicar componentes, reutilizando la base y aplicando un tema visual completo por show.",
+        "long_description": "El proyecto para beon. Entertainment consistió en el diseño y desarrollo de una plataforma web multisite para una productora teatral con múltiples musicales en cartel. El reto era que cada espectáculo funcionara como un site independiente —con su propia identidad visual, URL, idioma y contenido— manteniendo un único código base. Está construida sobre el TALL Stack (Tailwind CSS, Alpine.js, Livewire y Laravel).",
+        "long_description_2": "Trabajé en su desarrollo y entrega en beon. worldwide. La arquitectura permite lanzar un nuevo espectáculo sin duplicar componentes, reutilizando la base y aplicando un tema visual completo por show.",
         "long_description_3": "Estas son las claves técnicas de la plataforma:",
         "details": [
           "Arquitectura multisite: cada espectáculo es un site independiente (identidad visual, contenido, idioma y analítica propios) servido desde un único código base Laravel, lo que permite escalar a nuevas producciones sin reescribir componentes.",
           "Theming multi-tema con Tailwind: paleta de colores y tokens de diseño definidos por espectáculo, generando un tema visual completo por site en el proceso de build sin duplicar la interfaz.",
           "Arquitectura híbrida reactiva (TALL Stack): Livewire aporta la reactividad en servidor (seguimiento de interacciones, formularios con validación) y Alpine.js la interactividad en cliente (menús, paneles deslizables, zoom de galería con seguimiento del cursor), todo sin recargas de página.",
           "Animación de scroll cinematográfica: sección hero con GSAP + ScrollTrigger y posicionamiento sticky para fijar las imágenes mientras el texto avanza con el scroll, además de un canvas de partículas animado en JavaScript puro.",
-          "Pipeline de imágenes responsive en AVIF: más de 140 elementos picture con variantes por breakpoint (móvil/escritorio) servidas desde CDN, con conversión y optimización automática para un alto rendimiento pese a la gran carga multimedia.",
+          "Pipeline de imágenes responsive en AVIF: más de 140 elementos picture con variantes por breakpoint (móvil/escritorio) servidas desde CDN, con conversión y optimización automática para reducir el peso de una web con mucha carga multimedia.",
           "Internacionalización (i18n): rutas localizadas por idioma (/es, /en) con slugs semánticos traducidos y amigables para SEO en cada espectáculo.",
           "Analítica independiente por producción: cada site integra su propio stack de medición y consentimiento de cookies (GDPR), permitiendo medir el rendimiento de cada musical de forma aislada.",
           "Formularios con protección anti-spam en servidor (honeypot y validación server-side) y protección CSRF de Laravel.",
@@ -358,73 +420,18 @@
         "image": "assets/images/projects/bent.avif"
       },
       {
-        "id": 2,
-        "company": "CTX Tech Experience Hub",
-        "title": "Plataforma de Ticketing & E-commerce",
-        "description": "Plataforma web para CTx, el mayor evento tecnológico del sur de Europa (+50k asistentes, +150 speakers). Su núcleo es un sistema de ticketing y e-commerce propio construido desde cero (TALL Stack) con integración de la pasarela bancaria Redsys (tarjeta y Bizum), facturación, tracking multi-plataforma y galería con descargas bajo demanda.",
-        "url": "https://ctx-tech.com/",
-        "long_description": "CTx Tech Experience Hub es el mayor evento tecnológico del sur de Europa, celebrado en Sevilla. Como desarrollador en beon. Worldwide, participé en el desarrollo de esta plataforma, cuyo núcleo es un sistema de venta de entradas y e-commerce completo construido a medida con el TALL Stack (Laravel, Livewire, Alpine.js y Tailwind), sin depender de ninguna plataforma de ticketing de terceros.",
-        "long_description_2": "El reto técnico más alto fue la integración de pagos con Redsys, la pasarela bancaria estándar en España. Implementé el flujo completo: firma HMAC-SHA256 de los parámetros, envío POST con redirección al TPV (con soporte de tarjeta y Bizum), validación de la firma de respuesta, gestión de la notificación asíncrona del banco y control de estados del pedido (pendiente, pagado, fallido) con idempotencia para no procesar un pago dos veces.",
-        "long_description_3": "Alrededor de ese núcleo construí el resto de piezas de la plataforma:",
-        "details": [
-          "Checkout en dos pasos con Livewire: catálogo de 7 tipos de entrada (de gratuita a corporate) filtrables por perfil de asistente, carrito en tiempo real, códigos promocionales y cálculo de IVA (21%) en servidor.",
-          "Pagos con Redsys (tarjeta y Bizum): firma HMAC-SHA256, flujo POST con redirección al TPV, validación de la respuesta, notificación asíncrona y gestión de estados de pedido con idempotencia.",
-          "Facturación fiscalmente correcta: distinción entre recibo simplificado y factura completa con NIF/CIF, con flujos de email y plantillas PDF diferenciados tras el pago.",
-          "Panel de administración: gestión de pedidos por estado, descarga de facturas, gestión de asistentes por tipo de entrada y validación de acceso por QR.",
-          "Tracking e-commerce multi-plataforma: eventos del funnel de compra (enhanced e-commerce) enviados de forma simultánea a Google Analytics 4, GTM, Meta, TikTok y LinkedIn para medir conversiones cross-channel.",
-          "Galería con descarga ZIP bajo demanda: cientos de imágenes con carga diferida, filtrables por día y sala, con generación del ZIP en servidor al vuelo (sin pre-generar archivos).",
-          "Animaciones avanzadas: fondo generativo WebGL (efecto eléctrico), scroll con GSAP + ScrollTrigger, rotación de palabras letra a letra con Alpine.js y carrusel de partners con auto-scroll y pausa al pasar el cursor.",
-          "Secciones dinámicas a gran escala: gestión de +150 speakers con perfiles detallados y un directorio de +1000 startups y empresas participantes.",
-          "Integración con Aurora, la plataforma de networking del evento impulsada por IA, e i18n completo ES/EN con slugs localizados (/es/entradas, /en/tickets)."
-        ],
-        "technologies": [
-          "Laravel",
-          "Livewire",
-          "Alpine.js",
-          "Tailwind CSS",
-          "Redsys",
-          "GSAP",
-          "WebGL"
-        ],
-        "image": "assets/images/projects/ctx.avif"
-      },
-      {
-        "id": 3,
-        "company": "ZigZag Expo Retail",
-        "title": "Web para Feria de Retail",
-        "description": "Desarrollo de la plataforma web para ZigZag, la primera feria de expansión retail en la Península Ibérica, celebrada en el Palacio de Convenciones de Madrid.",
-        "url": "https://zigzagexpo.com/",
-        "long_description": "ZigZag Expo Retail es un evento especializado donde marcas, franquicias, centros comerciales, desarrolladores inmobiliarios y consultoras del sector retail se reúnen para impulsar su crecimiento, encontrar nuevas ubicaciones y generar alianzas estratégicas. Como Desarrollador Web en beon. Worldwide, participé en la creación de esta plataforma web moderna y atractiva.",
-        "details": [
-          "Desarrollo de una web corporativa con diseño moderno y animaciones fluidas para captar la atención de los visitantes.",
-          "Sistema de venta de entradas integrado con diferentes tipos de acceso (Premium, General) y precios early bird.",
-          "Gestión de contenido multilingüe en 5 idiomas (español, inglés, italiano, portugués y francés) para alcanzar un público internacional.",
-          "Secciones dinámicas para mostrar expositores, categorías del evento (Moda, Alimentación, Hogar, Deportes, etc.) y estadísticas.",
-          "Integración de información sobre el evento ZigZag Party en el Teatro Calderón con speakers destacados.",
-          "Optimización del rendimiento con imágenes en formato AVIF y diseño totalmente responsive."
-        ],
-        "technologies": [
-          "Laravel",
-          "Livewire",
-          "Tailwind CSS",
-          "GSAP",
-          "Docker"
-        ],
-        "image": "assets/images/projects/zigzag.avif"
-      },
-      {
         "id": 4,
         "company": "Plaza Río 2",
         "title": "Ciclo Healthy - Web de Eventos Fitness",
         "description": "Desarrollo completo de la plataforma web para Ciclo Healthy, un evento de actividades fitness gratuitas en la terraza mirador de Plaza Río 2, con sistema de registro y panel de administración.",
         "url": "https://ciclohealthyplazario2.com/",
-        "long_description": "Ciclo Healthy es un evento de sesiones saludables gratuitas celebradas en la Terraza Mirador de Plaza Río 2 en Madrid. El evento incluye actividades como Barré, Running y Yoga impartidas por instructores profesionales. Este fue mi primer proyecto desarrollado en solitario dentro de beon. Worldwide, donde gestioné de forma autónoma todo el ciclo de desarrollo, desde la planificación hasta la entrega.",
+        "long_description": "Ciclo Healthy es un evento de sesiones saludables gratuitas celebradas en la Terraza Mirador de Plaza Río 2 en Madrid. El evento incluye actividades como Barré, Running y Yoga impartidas por instructores profesionales. Este fue mi primer proyecto desarrollado en solitario dentro de beon. worldwide, donde gestioné de forma autónoma todo el ciclo de desarrollo, desde la planificación hasta la entrega.",
         "details": [
           "Desarrollo completo de una web corporativa para la promoción del evento con diseño moderno y atractivo.",
           "Sistema de registro de usuarios integrado para la inscripción a las diferentes actividades (Barré, Running, Yoga).",
           "Panel de administración (Dashboard) para la gestión de los registros y seguimiento de las inscripciones.",
           "Secciones dinámicas con información sobre los instructores, fechas del evento y tipos de actividades.",
-          "Primer proyecto desarrollado de forma autónoma en beon. Worldwide, gestionando tiempos y entregables de manera independiente.",
+          "Primer proyecto desarrollado de forma autónoma en beon. worldwide, gestionando tiempos y entregables de manera independiente.",
           "Diseño responsive optimizado para todos los dispositivos con imágenes en formato moderno."
         ],
         "technologies": [
@@ -441,11 +448,11 @@
         "title": "Landing Page para Evento",
         "description": "Desarrollo de una landing page optimizada para el evento 'Finca Alfoliz Origen', con un sistema integrado para la gestión y venta de entradas.",
         "url": "https://fincaalfolizorigen.com/",
-        "long_description": "Parte de mi trabajo como Desarrollador Web en beon. Worldwide, este proyecto se centró en crear una landing page de alto rendimiento para promocionar el evento y gestionar la venta de entradas de forma eficiente. La prioridad fue la optimización de recursos, asegurando una experiencia de usuario rápida y fluida, desde la consulta de información hasta la compra final del ticket.",
+        "long_description": "Landing page hecha en beon. worldwide para promocionar el evento y gestionar la venta de entradas, desde la consulta de información hasta la compra del ticket.",
         "details": [
           "Diseño y desarrollo de una landing page enfocada en la conversión y la claridad de la información del evento.",
           "Integración directa con una plataforma de ticketing para una gestión de entradas simplificada y segura.",
-          "Optimización de imágenes y tiempos de carga para garantizar el máximo rendimiento incluso en dispositivos móviles.",
+          "Optimización de imágenes y tiempos de carga también en dispositivos móviles.",
           "Configuración de pasarela de pago para procesar las transacciones de compra de entradas de forma segura.",
           "Panel de administración para el seguimiento de las ventas y la gestión de los asistentes al evento."
         ],

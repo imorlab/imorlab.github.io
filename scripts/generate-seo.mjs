@@ -112,6 +112,11 @@ ${a.description}
 
 ${a.mission}
 
+## ${a.ai.title}
+${a.ai.intro}
+${a.ai.steps.map((s) => `- ${s.title}: ${s.text}`).join('\n')}
+- ${a.ai.note}
+
 ## ${a.experience.title}
 ${positions}
 

@@ -83,7 +83,7 @@
               data-track="project_visit"
               :data-track-project-id="project.id"
               :data-track-project-name="project.title"
-              class="inline-flex items-center gap-2 text-white hover:text-white/80 font-bold py-4 px-8 border border-accent hover:bg-accent/10 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 transform"
+              class="inline-flex items-center gap-2 text-gray-800 dark:text-white hover:text-gray-800/80 dark:hover:text-white/80 font-bold py-4 px-8 border border-accent hover:bg-accent/10 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 transform"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
