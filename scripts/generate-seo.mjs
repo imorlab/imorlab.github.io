@@ -97,8 +97,7 @@ ${(p.responsibilities || []).map((r) => `- ${r}`).join('\n')}
 
   const education = a.education.items.map((e) => `- ${e.degree} — ${e.field}. ${e.school}, ${e.period}${e.skills ? `. ${e.skills}` : ''}`).join('\n')
 
-  const projects = m.projects.list.map((p) => `### ${p.title} — ${p.company}
-- URL: ${p.url}
+  const projects = m.projects.list.map((p) => `### ${p.title} — ${p.company}${p.url ? `\n- URL: ${p.url}` : ''}
 - ${p.description}
 ${[p.long_description, p.long_description_2, p.long_description_3].filter(Boolean).map((d) => `- ${d}`).join('\n')}
 ${(p.details || []).map((d) => `- ${d}`).join('\n')}

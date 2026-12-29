@@ -40,8 +40,8 @@
               <div class="notch-large"><div class="camera-large"></div></div>
               <div class="screen-large overflow-hidden relative">
                 <div class="absolute inset-0 flex items-center justify-center">
-                  <!-- Show iframe for normal projects, image for maintenance projects -->
-                  <div v-if="!project.maintenance" class="hidden md:block relative" style="transform: scale(0.35);">
+                  <!-- Show iframe for normal projects, image for maintenance or private (no url) projects -->
+                  <div v-if="project.url && !project.maintenance" class="hidden md:block relative" style="transform: scale(0.35);">
                     <iframe
                       :src="project.url"
                       class="hidden md:block w-[1920px] h-[1080px] border-0"
@@ -75,7 +75,8 @@
           <p class="text-gray-600 dark:text-gray-300 text-lg md:text-xl max-w-3xl mx-auto mb-8">{{ project.description }}</p>
           
           <!-- CTA Buttons -->
-          <div v-if="!project.maintenance" class="flex flex-wrap justify-center gap-4">
+          <p v-if="!project.url" class="text-sm text-gray-500 dark:text-gray-400">{{ $t('projects.privateApp') }}</p>
+          <div v-else-if="!project.maintenance" class="flex flex-wrap justify-center gap-4">
             <a
               :href="project.url"
               target="_blank"
@@ -131,6 +132,23 @@
                 <span class="text-lg text-left">{{ detail }}</span>
               </li>
             </ul>
+          </div>
+
+          <!-- Gallery Section -->
+          <div v-if="project.gallery" class="bg-gray-800/10 dark:bg-gray-500/10 rounded-xl p-8 shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-3">
+              <span class="w-1 h-8 bg-accent rounded-full"></span>
+              {{ $t('projects.gallery') }}
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 text-left mb-6">{{ $t('projects.galleryNote') }}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <figure v-for="shot in project.gallery" :key="shot.image">
+                <a :href="getImageUrl(shot.image)" target="_blank" rel="noopener" class="block rounded-lg overflow-hidden border border-accent/30 hover:border-accent transition-colors duration-300">
+                  <img :src="getImageUrl(shot.image)" :alt="shot.caption" loading="lazy" class="w-full aspect-[16/10] object-cover object-top">
+                </a>
+                <figcaption class="text-sm text-gray-600 dark:text-gray-300 text-left mt-2">{{ shot.caption }}</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
 
@@ -199,7 +217,7 @@
                   <div class="w-2 h-2 rounded-full bg-green-500"></div>
                 </div>
                 <div class="flex-1 bg-white dark:bg-gray-700 rounded px-2 py-0.5 text-[10px] text-gray-500 dark:text-gray-400 truncate ml-1">
-                  {{ relatedProject.url.replace('https://', '') }}
+                  {{ relatedProject.url?.replace('https://', '') || $t('projects.privateApp') }}
                 </div>
               </div>
               <div class="relative overflow-hidden">

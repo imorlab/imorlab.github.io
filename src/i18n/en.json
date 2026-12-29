@@ -283,6 +283,9 @@
     "technologiesUsed": "Technologies Used",
     "exploreMore": "Explore more projects",
     "viewAllProjects": "View all projects",
+    "gallery": "Screenshots",
+    "galleryNote": "Real interface with fictitious data. The client's identity has been omitted.",
+    "privateApp": "Internal application, no public access",
     "list": [
       {
         "id": 2,
@@ -353,6 +356,45 @@
         ],
         "technologies": ["Laravel", "Redsys", "Business Central"],
         "image": "assets/images/projects/zigzag.avif"
+      },
+      {
+        "id": 7,
+        "company": "Financial sector company",
+        "title": "Mandatory Training Management",
+        "description": "Custom internal application to manage mandatory staff training at a financial sector company: enrolments, progress, due dates, yearly records and Excel and CSV reports.",
+        "long_description": "Development and evolution of an internal platform, with the support of Lovable, for the training managers and read-only staff of a financial sector company. It centralizes enrolments, progress, due dates and yearly records, and makes it easier to detect issues and prepare reports.",
+        "long_description_2": "The work included direct contact with the training manager: analysing their queries and operational cases, turning them into specific features and reviewing issues. For example, to tell reviewed cases from pending ones, a review with note, author and date was added that does not change the person's courses or dates.",
+        "long_description_3": "Another case was recording courses already enrolled outside the system: the enrolment is now added from the person's record, without deleting or recreating it and keeping their previous training.",
+        "details": [
+          "Dashboard with training indicators, progress by course, due dates and issues.",
+          "Staff and enrolment management, with server-side filters and pagination.",
+          "Detection of possible reactivations and duplicates, with reviews kept separate from actual training changes.",
+          "Continuing training split by year, with lookup and export of the full history.",
+          "Import and normalization of data from Excel, preserving historical records.",
+          "Excel and CSV export, and list preparation for the training provider.",
+          "Separate admin and read-only permissions, and a change audit log.",
+          "Verification through logic tests, transactional tests and browser review."
+        ],
+        "technologies": ["React", "TypeScript", "PostgreSQL", "Lovable Cloud", "Tailwind CSS", "shadcn/ui", "TanStack Query", "React Router", "Recharts", "Vite"],
+        "image": "assets/images/projects/formacion.avif",
+        "gallery": [
+          {
+            "image": "assets/images/projects/formacion-panel.avif",
+            "caption": "Dashboard with training status and work priorities"
+          },
+          {
+            "image": "assets/images/projects/formacion-revision.avif",
+            "caption": "Review of possible reactivations, with filters by status"
+          },
+          {
+            "image": "assets/images/projects/formacion-nota.avif",
+            "caption": "Review note on a case, without changing its training"
+          },
+          {
+            "image": "assets/images/projects/formacion-historico.avif",
+            "caption": "Yearly lookup and export of the continuing training history"
+          }
+        ]
       },
       {
         "id": 1,

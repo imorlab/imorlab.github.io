@@ -295,6 +295,9 @@
     "technologiesUsed": "Tecnologías Utilizadas",
     "exploreMore": "Explora más proyectos",
     "viewAllProjects": "Ver todos los proyectos",
+    "gallery": "Capturas",
+    "galleryNote": "Interfaz real con datos ficticios. Se ha omitido la identidad del cliente.",
+    "privateApp": "Aplicación interna, sin acceso público",
     "list": [
       {
         "id": 2,
@@ -387,6 +390,56 @@
           "Business Central"
         ],
         "image": "assets/images/projects/zigzag.avif"
+      },
+      {
+        "id": 7,
+        "company": "Empresa del sector financiero",
+        "title": "Gestión de Formación Obligatoria",
+        "description": "Aplicación interna a medida para gestionar la formación obligatoria de los colaboradores de una empresa del sector financiero: matrículas, progreso, vencimientos, históricos anuales e informes en Excel y CSV.",
+        "long_description": "Desarrollo y evolución de una plataforma interna, con apoyo de Lovable, para los responsables de formación y el personal de consulta de una empresa del sector financiero. Centraliza matrículas, progreso, vencimientos e históricos anuales, y facilita la detección de incidencias y la preparación de informes.",
+        "long_description_2": "El trabajo incluyó interlocución directa con la responsable de formación: analizar sus consultas y casos operativos, traducirlos en funcionalidades concretas y revisar incidencias. Por ejemplo, para distinguir los casos ya revisados de los pendientes se añadió una revisión con nota, autor y fecha que no modifica los cursos ni las fechas del colaborador.",
+        "long_description_3": "Otro caso fue registrar cursos ya matriculados fuera del sistema: ahora se añade la matrícula desde la ficha, sin borrar ni recrear al colaborador y conservando su formación previa.",
+        "details": [
+          "Panel con indicadores de formación, progreso por curso, vencimientos e incidencias.",
+          "Gestión de colaboradores y matrículas, con filtros y paginación en el servidor.",
+          "Detección de posibles reactivaciones y duplicidades, con revisión independiente de los cambios efectivos en la formación.",
+          "Formación Continua separada por año, con consulta y exportación del histórico completo.",
+          "Importación y normalización de datos procedentes de Excel, conservando los históricos.",
+          "Exportación a Excel y CSV y preparación de listados para el proveedor de formación.",
+          "Permisos diferenciados de administración y consulta, y auditoría de cambios.",
+          "Verificación con pruebas de lógica, pruebas transaccionales y revisión en navegador."
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "PostgreSQL",
+          "Lovable Cloud",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "React Router",
+          "Recharts",
+          "Vite"
+        ],
+        "image": "assets/images/projects/formacion.avif",
+        "gallery": [
+          {
+            "image": "assets/images/projects/formacion-panel.avif",
+            "caption": "Panel con el estado de la formación y las prioridades de trabajo"
+          },
+          {
+            "image": "assets/images/projects/formacion-revision.avif",
+            "caption": "Revisión de posibles reactivaciones, con filtros por estado"
+          },
+          {
+            "image": "assets/images/projects/formacion-nota.avif",
+            "caption": "Nota de revisión de un caso, sin modificar su formación"
+          },
+          {
+            "image": "assets/images/projects/formacion-historico.avif",
+            "caption": "Consulta anual y exportación del histórico de Formación Continua"
+          }
+        ]
       },
       {
         "id": 1,

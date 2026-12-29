@@ -89,6 +89,21 @@ Uso Claude Code a diario con una arquitectura multiagente. Así pasa una tarea d
 - Panel de la feria: expositores por edición, plano de stands, encuestas a visitantes y expositores, y usuarios.
 - Tecnologías: Laravel, Redsys, Business Central
 
+### Gestión de Formación Obligatoria — Empresa del sector financiero
+- Aplicación interna a medida para gestionar la formación obligatoria de los colaboradores de una empresa del sector financiero: matrículas, progreso, vencimientos, históricos anuales e informes en Excel y CSV.
+- Desarrollo y evolución de una plataforma interna, con apoyo de Lovable, para los responsables de formación y el personal de consulta de una empresa del sector financiero. Centraliza matrículas, progreso, vencimientos e históricos anuales, y facilita la detección de incidencias y la preparación de informes.
+- El trabajo incluyó interlocución directa con la responsable de formación: analizar sus consultas y casos operativos, traducirlos en funcionalidades concretas y revisar incidencias. Por ejemplo, para distinguir los casos ya revisados de los pendientes se añadió una revisión con nota, autor y fecha que no modifica los cursos ni las fechas del colaborador.
+- Otro caso fue registrar cursos ya matriculados fuera del sistema: ahora se añade la matrícula desde la ficha, sin borrar ni recrear al colaborador y conservando su formación previa.
+- Panel con indicadores de formación, progreso por curso, vencimientos e incidencias.
+- Gestión de colaboradores y matrículas, con filtros y paginación en el servidor.
+- Detección de posibles reactivaciones y duplicidades, con revisión independiente de los cambios efectivos en la formación.
+- Formación Continua separada por año, con consulta y exportación del histórico completo.
+- Importación y normalización de datos procedentes de Excel, conservando los históricos.
+- Exportación a Excel y CSV y preparación de listados para el proveedor de formación.
+- Permisos diferenciados de administración y consulta, y auditoría de cambios.
+- Verificación con pruebas de lógica, pruebas transaccionales y revisión en navegador.
+- Tecnologías: React, TypeScript, PostgreSQL, Lovable Cloud, Tailwind CSS, shadcn/ui, TanStack Query, React Router, Recharts, Vite
+
 ### CMS Multisite (TALL Stack) — beon. Entertainment
 - URL: https://beon-entertainment.com/
 - Plataforma multisite a medida construida con Laravel y TALL Stack (Tailwind, Alpine.js, Livewire) que gestiona múltiples espectáculos musicales desde un único código base, cada uno con identidad visual, contenido y analítica propios. Animaciones de scroll cinematográficas con GSAP y media optimizada en AVIF.
@@ -234,6 +249,21 @@ I use Claude Code every day with a multi-agent architecture. This is how a task 
 - Commercial panel: dashboard, leads, orders, promo codes and ticket scanner.
 - Fair panel: exhibitors by edition, stand map, visitor and exhibitor surveys, and users.
 - Technologies: Laravel, Redsys, Business Central
+
+### Mandatory Training Management — Financial sector company
+- Custom internal application to manage mandatory staff training at a financial sector company: enrolments, progress, due dates, yearly records and Excel and CSV reports.
+- Development and evolution of an internal platform, with the support of Lovable, for the training managers and read-only staff of a financial sector company. It centralizes enrolments, progress, due dates and yearly records, and makes it easier to detect issues and prepare reports.
+- The work included direct contact with the training manager: analysing their queries and operational cases, turning them into specific features and reviewing issues. For example, to tell reviewed cases from pending ones, a review with note, author and date was added that does not change the person's courses or dates.
+- Another case was recording courses already enrolled outside the system: the enrolment is now added from the person's record, without deleting or recreating it and keeping their previous training.
+- Dashboard with training indicators, progress by course, due dates and issues.
+- Staff and enrolment management, with server-side filters and pagination.
+- Detection of possible reactivations and duplicates, with reviews kept separate from actual training changes.
+- Continuing training split by year, with lookup and export of the full history.
+- Import and normalization of data from Excel, preserving historical records.
+- Excel and CSV export, and list preparation for the training provider.
+- Separate admin and read-only permissions, and a change audit log.
+- Verification through logic tests, transactional tests and browser review.
+- Technologies: React, TypeScript, PostgreSQL, Lovable Cloud, Tailwind CSS, shadcn/ui, TanStack Query, React Router, Recharts, Vite
 
 ### Multisite CMS (TALL Stack) — beon. Entertainment
 - URL: https://beon-entertainment.com/

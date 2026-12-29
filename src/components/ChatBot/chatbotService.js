@@ -107,6 +107,11 @@ export const chatbotService = {
           url: "https://zigzagexpo.com/"
         },
         {
+          // Sin url: aplicación interna y cliente confidencial
+          name: "Gestión de formación obligatoria",
+          description: "Aplicación interna para una empresa del sector financiero: matrículas, vencimientos, históricos e informes en Excel y CSV. Hecha con React, TypeScript y PostgreSQL, con apoyo de Lovable."
+        },
+        {
           name: "beon. Entertainment",
           description: "Plataforma multisite en Laravel que gestiona varios musicales desde un único código base, cada uno con su identidad visual y su analítica.",
           url: "https://beon-entertainment.com/"
@@ -201,6 +206,11 @@ export const chatbotService = {
           name: "ZigZag Expo Retail",
           description: "B2B retail expansion fair in Madrid. Website in 5 languages, ticket sales with Redsys, an interactive 2D/3D stand map and invoicing integrated with Business Central, built solo and from scratch with Laravel. Over 460 leads captured.",
           url: "https://zigzagexpo.com/"
+        },
+        {
+          // Sin url: aplicación interna y cliente confidencial
+          name: "Mandatory training management",
+          description: "Internal application for a financial sector company: enrolments, due dates, historical records and Excel and CSV reports. Built with React, TypeScript and PostgreSQL, with the support of Lovable."
         },
         {
           name: "beon. Entertainment",
