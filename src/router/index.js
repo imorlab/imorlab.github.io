@@ -16,6 +16,28 @@ const baseRoutes = [
   { path: '/contact', name: 'Contact', component: Contact }
 ]
 
+/**
+ * Posición al navegar: arriba en una página nueva y donde estaba al volver atrás.
+ * App.vue avisa con `page-enter` cuando la página nueva sustituye a la anterior: antes, el salto se
+ * vería en la que se va y la nueva aún no tendría altura para recuperar la posición.
+ */
+export async function scrollBehavior(to, from, savedPosition) {
+  const position = { top: 0, left: 0, ...savedPosition, behavior: 'instant' }
+  if (!from.matched.length) return savedPosition ? position : false
+  // Cambio de idioma: es la misma página, no se mueve
+  if (localizePath(to.path, DEFAULT_LOCALE) === localizePath(from.path, DEFAULT_LOCALE)) return false
+
+  // De un proyecto a otro se reutiliza el componente y no hay transición que esperar
+  const componentOf = (route) => route.matched[0]?.components.default
+  if (componentOf(to) !== componentOf(from)) {
+    await new Promise((resolve) => {
+      window.addEventListener('page-enter', resolve, { once: true })
+      setTimeout(resolve, 1500) // por si la transición se interrumpe
+    })
+  }
+  return position
+}
+
 /** Devuelve la ruta equivalente en el idioma indicado. */
 export function localizePath(path, locale) {
   const clean = path.replace(/^\/en(?=\/|$)/, '') || '/'

@@ -156,6 +156,7 @@ const beforeLeave = (el) => {
 const enter = (el, done) => {
   el.style.opacity = 0
   el.style.transform = 'translateY(20px)'
+  window.dispatchEvent(new Event('page-enter')) // lo espera scrollBehavior (router)
   setTimeout(done, 0)
 }
 

@@ -1,6 +1,6 @@
 import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
-import { routes, localizePath, LOCALES, DEFAULT_LOCALE } from './router'
+import { routes, scrollBehavior, localizePath, LOCALES, DEFAULT_LOCALE } from './router'
 import { createI18n } from 'vue-i18n'
 import es from './i18n/es.json'
 import en from './i18n/en.json'
@@ -38,7 +38,7 @@ export const includedRoutes = (paths, allRoutes) =>
 
 export const createApp = ViteSSG(
   App,
-  { routes },
+  { routes, scrollBehavior },
   ({ app, router, routePath, isClient }) => {
     const i18n = createI18nInstance(localeFromPath(routePath))
     app.use(i18n)

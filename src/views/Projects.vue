@@ -5,13 +5,14 @@
     </div>
 
     <!-- Proyectos Principales (primeros 3) -->
-    <div class="relative flex flex-col items-center justify-center px-4 space-y-16">
+    <!-- En móvil, -mx-4 recorta el relleno de #app para aprovechar el ancho -->
+    <div class="relative flex flex-col items-center justify-center -mx-4 sm:mx-0 sm:px-4 space-y-8 md:space-y-16">
       <article
         v-for="(project, index) in mainProjects"
         :key="project.id"
         class="bg-gray-800/10 dark:bg-gray-500/10 p-4 md:p-8 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.01] transform"
       >
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-center">
           <BrowserFrame
             :url="project.url"
             :image="getImageUrl(project.image)"
@@ -25,8 +26,8 @@
             :class="index % 2 === 0 ? 'lg:order-2' : 'lg:order-1'"
           >
             <span class="text-accent font-semibold">{{ project.company }}</span>
-            <h2 class="text-4xl font-bold text-gray-800 dark:text-white mb-3">{{ project.title }}</h2>
-            <p class="text-gray-600 dark:text-gray-300 text-lg mb-6">{{ project.description }}</p>
+            <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 dark:text-white mb-3">{{ project.title }}</h2>
+            <p class="text-gray-600 dark:text-gray-300 sm:text-lg mb-2 sm:mb-6">{{ project.description }}</p>
             <div class="flex justify-center gap-4 mt-auto pt-4">
               <a
                 v-if="!project.maintenance"
@@ -36,13 +37,13 @@
                 data-track="project_visit"
                 :data-track-project-id="project.id"
                 :data-track-project-name="project.title"
-                class="inline-block bg-transparent border border-accent hover:bg-accent hover:border-accent dark:hover:border-accent hover:text-gray-300 dark:hover:text-gray-700 text-gray-800 dark:text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-lg"
+                class="inline-block bg-transparent border border-accent hover:bg-accent hover:border-accent dark:hover:border-accent hover:text-gray-300 dark:hover:text-gray-700 text-gray-800 dark:text-white font-bold py-3 px-4 sm:px-6 rounded-lg transition-colors duration-300 shadow-lg"
               >
                 {{ $t('projects.visitSite') }}
               </a>
               <button
                 @click="goToProjectDetail(project.id)"
-                class="inline-block bg-gray-800/50 border border-accent hover:bg-accent hover:border-accent dark:hover:border-accent hover:text-gray-300 dark:hover:text-gray-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 shadow-lg"
+                class="inline-block bg-gray-800/50 border border-accent hover:bg-accent hover:border-accent dark:hover:border-accent hover:text-gray-300 dark:hover:text-gray-700 text-white font-bold py-3 px-4 sm:px-6 rounded-lg transition-colors duration-300 shadow-lg"
               >
                 {{ $t('projects.viewDetails') }}
               </button>
@@ -53,7 +54,7 @@
     </div>
 
     <!-- Sección de Otros Proyectos -->
-    <div v-if="otherProjects.length > 0" class="mt-24 px-4">
+    <div v-if="otherProjects.length > 0" class="mt-16 md:mt-24 -mx-4 sm:mx-0 sm:px-4">
       <div class="text-center mb-12">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-2">{{ $t('projects.otherProjects') }}</h2>
         <p class="text-gray-500 dark:text-gray-400">{{ $t('projects.otherProjectsDescription') }}</p>

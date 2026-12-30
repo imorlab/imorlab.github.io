@@ -30,7 +30,8 @@
     </div>
 
     <!-- Project Content -->
-    <div v-else class="px-4 max-w-6xl mx-auto">
+    <!-- En móvil, -mx-4 recorta el relleno de #app para aprovechar el ancho -->
+    <div v-else class="-mx-4 sm:px-4 sm:mx-auto max-w-6xl">
       <!-- Hero Section -->
       <div class="bg-gray-800/10 dark:bg-gray-500/10 rounded-2xl shadow-2xl mb-12 p-5 md:p-8 lg:p-12 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <BrowserFrame :url="project.url" :image="getImageUrl(project.image)" :alt="project.title" class="lg:order-2" />
@@ -62,8 +63,8 @@
         </div>
       </div>
 
-      <!-- Maqueta interactiva del proyecto. En móvil va de borde a borde: -mx-12 compensa los márgenes de #app y de la página. -->
-      <div v-if="DEMOS[project.demo]" class="bg-gray-800/10 dark:bg-gray-500/10 -mx-12 sm:mx-0 sm:rounded-xl py-8 lg:px-8 shadow-lg mb-12">
+      <!-- Maqueta interactiva del proyecto. En móvil va de borde a borde: -mx-4 compensa el margen que queda. -->
+      <div v-if="DEMOS[project.demo]" class="bg-gray-800/10 dark:bg-gray-500/10 -mx-4 sm:mx-0 sm:rounded-xl py-8 lg:px-8 shadow-lg mb-12">
         <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4 px-5 md:px-8 lg:px-0 flex items-center gap-3 text-left">
           <span class="w-1 h-8 bg-accent rounded-full flex-shrink-0"></span>
           {{ $t(`${project.demo}.title`) }}
@@ -77,7 +78,7 @@
         <!-- Main Content -->
         <div class="lg:col-span-2 space-y-8">
           <!-- Description Section -->
-          <div class="bg-gray-800/10 dark:bg-gray-500/10 rounded-xl p-8 shadow-lg">
+          <div class="bg-gray-800/10 dark:bg-gray-500/10 rounded-xl p-5 sm:p-8 shadow-lg">
             <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-3">
               <span class="w-1 h-8 bg-accent rounded-full"></span>
               {{ $t('projects.aboutProject') }}
@@ -90,7 +91,7 @@
           </div>
 
           <!-- Features/Details Section -->
-          <div v-if="project.details" class="bg-gray-800/10 dark:bg-gray-500/10 rounded-xl p-8 shadow-lg">
+          <div v-if="project.details" class="bg-gray-800/10 dark:bg-gray-500/10 rounded-xl p-5 sm:p-8 shadow-lg">
             <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-3">
               <span class="w-1 h-8 bg-accent rounded-full"></span>
               {{ $t('projects.keyFeatures') }}
@@ -112,7 +113,7 @@
           </div>
 
           <!-- Gallery Section -->
-          <div v-if="project.gallery" class="bg-gray-800/10 dark:bg-gray-500/10 rounded-xl p-8 shadow-lg">
+          <div v-if="project.gallery" class="bg-gray-800/10 dark:bg-gray-500/10 rounded-xl p-5 sm:p-8 shadow-lg">
             <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-3">
               <span class="w-1 h-8 bg-accent rounded-full"></span>
               {{ $t('projects.gallery') }}
