@@ -366,7 +366,8 @@
           "React Router",
           "WhatsApp API"
         ],
-        "image": "assets/images/projects/popstars.avif"
+        "image": "assets/images/projects/popstars.avif",
+        "demo": "dinnerShow"
       },
       {
         "id": 3,
@@ -662,6 +663,40 @@
         "name": "Contacto",
         "hint": "Escríbeme"
       }
+    }
+  },
+  "dinnerShow": {
+    "title": "Reserva tu mesa",
+    "intro": "Elige cuántos sois y reserva: el servidor decide si hay mesa o si toca esperar. Es una simulación: ni la sala ni los grupos son reales.",
+    "sceneLabel": "Maqueta 3D de una sala de cena con espectáculo: un escenario con telón y focos, siete mesas, una barra y una puerta donde esperan los grupos sin mesa.",
+    "loading": "Cargando la sala…",
+    "error": "No se ha podido cargar la maqueta 3D. Los controles siguen funcionando.",
+    "dragHint": "Arrastra para girar",
+    "pause": "Pausar el movimiento",
+    "play": "Reanudar el movimiento",
+    "reset": "Volver a empezar",
+    "people": "Personas",
+    "deposit": "Depósito con Redsys",
+    "depositSum": "{size} × 10 € = {total} €",
+    "noDeposit": "Sin depósito",
+    "noDepositNote": "Se paga a partir de 10",
+    "book": "Reservar",
+    "cancelHint": "Pulsa una mesa ocupada para que cancele",
+    "tableTaken": "Mesa {table}, ocupada: {size} de {seats} plazas. Cancelar su reserva",
+    "tableFree": "Mesa {table}, libre, de {seats} plazas",
+    "queueTag": "En espera: {count} de {limit}",
+    "server": "Registro del servidor",
+    "attend": "Confirmar la mesa {table} por WhatsApp",
+    "log": {
+      "start": "La sala empieza a medias. Quedan libres las mesas 3, 4 y 7.",
+      "booked": "Hay sitio: el servidor confirma la mesa {table} para {size} personas.",
+      "bookedDeposit": "Hay sitio y el depósito de {deposit} € está pagado: el servidor confirma la mesa {table} para {size} personas.",
+      "waitlisted": "No queda mesa para {size} personas: el servidor propone la lista de espera. Puesto {position}.",
+      "queueFull": "No queda mesa y en esta maqueta solo esperan {limit} grupos. Haz que cancele una mesa.",
+      "cancelled": "La mesa {table} cancela y queda libre. No hay nadie en espera.",
+      "cancelledNoFit": "La mesa {table} cancela, pero ningún grupo en espera cabe en ella. Queda libre.",
+      "promoted": "La mesa {table} cancela: el servidor avisa al primero de la lista que cabe, un grupo de {size} personas.",
+      "attending": "El cliente de la mesa {table} confirma su asistencia desde WhatsApp."
     }
   },
   "expoStand": {

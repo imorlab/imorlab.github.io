@@ -2,7 +2,7 @@
 // principal ni ejecutarse durante el SSG.
 import * as THREE from 'three'
 import { readPalette } from '../three/toonKit'
-import { createBuilder } from './builder'
+import { createBuilder } from '../three/builder'
 import { buildIsland } from './island'
 import { buildPlaces } from './buildings'
 

@@ -336,7 +336,8 @@
           "Conversion tracking with Google Tag Manager, Meta Pixel and TikTok Pixel."
         ],
         "technologies": ["React", "Supabase", "Redsys", "Edge Functions", "Three.js", "Tailwind CSS", "Vite (Rolldown)", "React Router", "WhatsApp API"],
-        "image": "assets/images/projects/popstars.avif"
+        "image": "assets/images/projects/popstars.avif",
+        "demo": "dinnerShow"
       },
       {
         "id": 3,
@@ -598,6 +599,40 @@
         "name": "Contact",
         "hint": "Write to me"
       }
+    }
+  },
+  "dinnerShow": {
+    "title": "Book your table",
+    "intro": "Choose how many of you there are and book: the server decides whether there is a table or you have to wait. It is a simulation: neither the room nor the groups are real.",
+    "sceneLabel": "3D model of a dinner show venue: a stage with a curtain and spotlights, seven tables, a bar and a door where groups without a table wait.",
+    "loading": "Loading the room…",
+    "error": "The 3D model could not be loaded. The controls still work.",
+    "dragHint": "Drag to rotate",
+    "pause": "Pause the motion",
+    "play": "Resume the motion",
+    "reset": "Start over",
+    "people": "People",
+    "deposit": "Deposit with Redsys",
+    "depositSum": "{size} × €10 = €{total}",
+    "noDeposit": "No deposit",
+    "noDepositNote": "Required from 10 people",
+    "book": "Book",
+    "cancelHint": "Press an occupied table to make it cancel",
+    "tableTaken": "Table {table}, occupied: {size} of {seats} seats. Cancel its booking",
+    "tableFree": "Table {table}, free, {seats} seats",
+    "queueTag": "Waiting: {count} of {limit}",
+    "server": "Server log",
+    "attend": "Confirm table {table} via WhatsApp",
+    "log": {
+      "start": "The room starts half full. Tables 3, 4 and 7 are free.",
+      "booked": "There is room: the server confirms table {table} for {size} people.",
+      "bookedDeposit": "There is room and the €{deposit} deposit is paid: the server confirms table {table} for {size} people.",
+      "waitlisted": "No table left for {size} people: the server offers the waiting list. Position {position}.",
+      "queueFull": "No table left, and only {limit} groups can wait in this model. Make a table cancel.",
+      "cancelled": "Table {table} cancels and is now free. Nobody is waiting.",
+      "cancelledNoFit": "Table {table} cancels, but no waiting group fits it. It stays free.",
+      "promoted": "Table {table} cancels: the server notifies the first group on the list that fits, a party of {size}.",
+      "attending": "The customer at table {table} confirms they are coming via WhatsApp."
     }
   },
   "expoStand": {

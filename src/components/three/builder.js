@@ -1,7 +1,7 @@
 // Herramientas de construcción del mundo: colores propios sobre la paleta común y formas compuestas.
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { createToonKit } from '../three/toonKit'
+import { createToonKit } from './toonKit'
 
 const WHITE = new THREE.Color('#ffffff')
 const BLACK = new THREE.Color('#000000')

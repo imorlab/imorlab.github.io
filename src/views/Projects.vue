@@ -67,68 +67,12 @@
           class="group bg-gray-800/10 dark:bg-gray-500/10 rounded-xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:scale-[1.02] transform cursor-pointer"
           @click="goToProjectDetail(project.id)"
         >
-          <!-- Browser Screenshot para proyectos 1, 4, 5, 7 -->
-          <div v-if="[1, 4, 5, 7].includes(project.id)" class="relative w-full p-4 pb-0">
-            <div class="browser-screenshot relative rounded-xl overflow-hidden shadow-xl">
-              <!-- Browser bar -->
-              <div class="bg-gray-100 dark:bg-gray-800 px-4 py-2.5 flex items-center gap-2">
-                <div class="flex gap-1.5">
-                  <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
-                  <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
-                  <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
-                </div>
-                <div class="flex-1 bg-white dark:bg-gray-700 rounded-md px-3 py-1 text-xs text-gray-500 dark:text-gray-400 truncate ml-2">
-                  {{ project.url?.replace('https://', '') || $t('projects.privateApp') }}
-                </div>
-              </div>
-              
-              <!-- Screenshot image -->
-              <div class="relative overflow-hidden">
-                <img 
-                  :src="getImageUrl(project.image)" 
-                  :alt="project.title" 
-                  class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                >
-                <!-- Overlay con efecto hover -->
-                <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/20 transition-colors duration-500 flex items-center justify-center">
-                  <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
-                    <span class="bg-white/90 dark:bg-gray-900/90 text-accent font-semibold px-6 py-3 rounded-full shadow-lg backdrop-blur-sm">
-                      {{ $t('projects.viewDetails') }}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- MacBook Pro Container Mini para otros proyectos -->
-          <div v-else class="relative w-full perspective p-4 pb-0">
-            <div class="macbook-mini">
-              <div class="screen-container-mini">
-                <div class="notch-mini"><div class="camera-mini"></div></div>
-                <div class="screen-mini overflow-hidden relative">
-                  <div class="absolute inset-0 flex items-center justify-center">
-                    <img 
-                      :src="getImageUrl(project.image)" 
-                      :alt="project.title" 
-                      class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    >
-                    <!-- Overlay con efecto hover -->
-                    <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/20 transition-colors duration-500 flex items-center justify-center">
-                      <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
-                        <span class="bg-white/90 dark:bg-gray-900/90 text-accent font-semibold px-6 py-3 rounded-full shadow-lg backdrop-blur-sm">
-                          {{ $t('projects.viewDetails') }}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="base-mini">
-                <div class="base-top-mini"></div>
-                <div class="base-bottom-mini"></div>
-              </div>
-            </div>
+          <div class="p-4 pb-0">
+            <BrowserFrame class="browser-screenshot" :url="project.url" :image="getImageUrl(project.image)" :alt="project.title">
+              <span class="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white/90 dark:bg-gray-900/90 text-accent font-semibold px-6 py-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                {{ $t('projects.viewDetails') }}
+              </span>
+            </BrowserFrame>
           </div>
 
           <!-- Project Description -->
@@ -191,17 +135,7 @@ const goToProjectDetail = (projectId) => {
 };
 
 onMounted(() => {
-  // Animación de los MacBook mini
-  gsap.from('.macbook-mini', {
-    rotateX: 30,
-    opacity: 0,
-    duration: 1,
-    stagger: 0.2,
-    ease: 'power2.out',
-    delay: 0.5
-  })
-
-  // Animación browser screenshots (proyectos 1, 4, 5, 7)
+  // Entrada de las capturas de "Otros proyectos"
   gsap.from('.browser-screenshot', {
     y: 20,
     opacity: 0,
@@ -210,156 +144,10 @@ onMounted(() => {
     ease: 'power2.out',
     delay: 0.5
   })
-
-  // Animaciones de typing
-  gsap.from('.typing-text', {
-    width: 0,
-    duration: 1.5,
-    ease: 'steps(25)',
-    delay: 1
-  })
-
-  gsap.from('.typing-text-2', {
-    width: 0,
-    duration: 1.5,
-    ease: 'steps(20)',
-    delay: 2.5
-  })
 })
 </script>
 
 <style scoped>
-.perspective {
-  perspective: 1000px;
-}
-
-.terminal {
-  @apply h-full flex flex-col;
-  @apply bg-white dark:bg-transparent;
-}
-
-.terminal-header {
-  @apply flex items-center px-4 py-2 border-b;
-  @apply bg-gray-100 border-gray-200 dark:bg-gray-900 dark:border-gray-800;
-  background: linear-gradient(to bottom, #f3f4f6, #e5e7eb);
-  .dark & {
-    background: linear-gradient(to bottom, #363636, #2a2a2a);
-  }
-}
-
-.terminal-buttons {
-  @apply flex gap-2;
-}
-
-.terminal-buttons > div {
-  @apply w-3 h-3 rounded-full;
-  box-shadow: inset 0 0 2px rgba(0,0,0,0.3);
-}
-
-.close { 
-  @apply bg-red-500;
-  background: linear-gradient(to bottom, #ff5f57, #ff3b30);
-}
-
-.minimize { 
-  @apply bg-yellow-500;
-  background: linear-gradient(to bottom, #ffbd2e, #f7b529);
-}
-
-.maximize { 
-  @apply bg-green-500;
-  background: linear-gradient(to bottom, #28c940, #24b238);
-}
-
-.terminal-title {
-  @apply flex-1 text-center text-sm font-mono;
-  @apply text-gray-600 dark:text-gray-400;
-}
-
-.terminal-content {
-  @apply p-4 font-mono text-sm space-y-4 flex-1;
-  @apply bg-white dark:bg-transparent;
-}
-
-.command-block {
-  @apply space-y-2;
-}
-
-.command {
-  @apply flex items-center;
-  @apply text-accent/90 dark:text-accent;
-}
-
-.prompt {
-  @apply mr-2;
-}
-
-.output {
-  @apply pl-4;
-  @apply text-gray-600 dark:text-gray-400;
-}
-
-.typing-text, .typing-text-2 {
-  @apply inline-block overflow-hidden border-r-2 whitespace-nowrap;
-  @apply border-accent/70 dark:border-accent;
-  animation: blink 0.75s step-end infinite;
-}
-
-@keyframes blink {
-  from, to { border-color: transparent }
-  50% { border-color: currentColor }
-}
-
-/* MacBook Mini Styles */
-.macbook-mini {
-  @apply relative w-full aspect-[16/10];
-  transform-style: preserve-3d;
-  transform: rotateX(5deg);
-}
-
-.screen-container-mini {
-  @apply relative w-full h-full bg-gray-800 rounded-[12px] p-[2%] shadow-xl;
-  border: 2px solid #2a2a2a;
-  background: linear-gradient(to bottom, #424242, #363636);
-}
-
-.notch-mini {
-  @apply absolute top-0 left-1/2 -translate-x-1/2 w-[15%] h-[6px] bg-gray-800 rounded-b-md z-10;
-  border: 1px solid #2a2a2a;
-  border-top: none;
-  background: linear-gradient(to bottom, #363636, #2a2a2a);
-}
-
-.camera-mini {
-  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[4px] h-[4px] rounded-full;
-  background: #1a1a1a;
-  box-shadow: inset 0 0 1px rgba(255,255,255,0.2);
-}
-
-.screen-mini {
-  @apply w-full h-full rounded-[6px] overflow-hidden;
-  @apply bg-white/90 dark:bg-gray-950;
-  box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
-}
-
-.base-mini {
-  @apply absolute -bottom-2 left-1/2 transform -translate-x-1/2;
-  width: 120%;
-}
-
-.base-top-mini {
-  @apply h-2 bg-gray-800 rounded-b-md;
-  border: 1px solid #2a2a2a;
-  border-top: none;
-  background: linear-gradient(to bottom, #363636, #2a2a2a);
-}
-
-.base-bottom-mini {
-  @apply h-1 bg-gray-700 rounded-md mx-auto;
-  width: 20%;
-  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
-}
-
 /* Line clamp utility */
 .line-clamp-2 {
   display: -webkit-box;

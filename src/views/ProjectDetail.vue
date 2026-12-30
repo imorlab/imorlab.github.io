@@ -247,7 +247,8 @@ import { useLocalePath } from '../composables/useLocalePath';
 // Maqueta de cada ficha según su campo `demo` en i18n: cada una en su chunk, fuera del bundle principal.
 const DEMOS = {
   ticketPlant: defineAsyncComponent(() => import('../components/TicketPlant/TicketPlant.vue')),
-  expoStand: defineAsyncComponent(() => import('../components/ExpoStand/ExpoStand.vue'))
+  expoStand: defineAsyncComponent(() => import('../components/ExpoStand/ExpoStand.vue')),
+  dinnerShow: defineAsyncComponent(() => import('../components/DinnerShow/DinnerShow.vue'))
 };
 
 const route = useRoute();
