@@ -6,7 +6,7 @@ prerenderizado con vite-ssg y desplegado en GitHub Pages. Responde y comenta el 
 ## Stack
 - Vue 3.5 (Composition API, `<script setup>`), Vite 6, vite-ssg 27, vue-router 4, vue-i18n 10
   (`legacy: false`), @unhead/vue 2, Tailwind CSS 3 (`darkMode: 'class'`). Alias `@` → `src/`.
-- JavaScript, sin TypeScript. Extras: GSAP, three.js + postprocessing (`PixelBlast`),
+- JavaScript, sin TypeScript. Extras: GSAP, three.js (isla de la portada y maquetas de proyecto),
   jsPDF + html2canvas (CV en PDF), EmailJS (formulario de contacto).
 - Gestor: npm. El CI instala con `npm ci`, que falla si `package-lock.json` no coincide con
   `package.json`: actualiza ambos juntos. No crees `pnpm-lock.yaml` ni `yarn.lock`.
@@ -30,7 +30,7 @@ prerenderizado con vite-ssg y desplegado en GitHub Pages. Responde y comenta el 
 - **Rutas e idioma** (`src/router/index.js`): español sin prefijo, inglés bajo `/en`. Los enlaces
   internos usan `useLocalePath()` y cada página llama a `usePageMeta()` (title, canonical,
   hreflang, Open Graph). Una página nueva también debe añadirse a `PAGES` en
-  `scripts/generate-seo.mjs`. `/demo` es un banco de pruebas fuera del sitemap.
+  `scripts/generate-seo.mjs`.
 - **Contenido**: textos, proyectos y experiencia viven en `src/i18n/{es,en}.json` y se replican en
   el chatbot. Procedimiento en `.claude/rules/contenido.md`.
 - **Tema**: los colores son tokens HSL en `src/assets/main.css` expuestos en Tailwind como
