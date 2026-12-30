@@ -107,6 +107,11 @@ export const chatbotService = {
           url: "https://zigzagexpo.com/"
         },
         {
+          name: "La Gran Audición (Canal Sur)",
+          url: "https://lagranaudicion.com/",
+          description: "Web, panel y sistema de votación en plató de un talent show musical. El jurado puntúa desde tablets, y control y realización trabajan en red local, sin depender de internet durante la grabación. El sistema de plató lo desarrolló Israel; la web y el panel, entre dos personas."
+        },
+        {
           // Sin url: aplicación interna y cliente confidencial
           name: "Gestión de formación obligatoria",
           description: "Aplicación interna para una empresa del sector financiero: matrículas, vencimientos, históricos e informes en Excel y CSV. Hecha con React, TypeScript y PostgreSQL, con apoyo de Lovable."
@@ -206,6 +211,11 @@ export const chatbotService = {
           name: "ZigZag Expo Retail",
           description: "B2B retail expansion fair in Madrid. Website in 5 languages, ticket sales with Redsys, an interactive 2D/3D stand map and invoicing integrated with Business Central, built solo and from scratch with Laravel. Over 460 leads captured.",
           url: "https://zigzagexpo.com/"
+        },
+        {
+          name: "La Gran Audición (Canal Sur)",
+          url: "https://lagranaudicion.com/",
+          description: "Website, admin panel and on-set voting system for a musical talent show. The jury scores from tablets, and the control and production desks work over a local network, with no need for internet during recording. Israel developed the on-set system; the website and panel were built by two people."
         },
         {
           // Sin url: aplicación interna y cliente confidencial

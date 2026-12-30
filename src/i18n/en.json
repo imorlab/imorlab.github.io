@@ -361,6 +361,57 @@
         "demo": "expoStand"
       },
       {
+        "id": 8,
+        "company": "La Gran Audición · Canal Sur",
+        "title": "Website and On-Set Voting for a Talent Show",
+        "description": "Website, admin panel and on-set voting system for La Gran Audición, Canal Sur's musical talent show. The jury scores from tablets, and the control and production desks work over a local network, with no need for internet during recording.",
+        "url": "https://lagranaudicion.com/",
+        "long_description": "La Gran Audición is a musical theatre talent show produced by beon. Entertainment and Canal Sur Televisión. Two of us developed the public website, the admin panel and the Supabase backend; I developed the on-set voting system.",
+        "long_description_2": "There was no reliable internet connection on set, and a network drop or delay directly affected the recording. That is why voting does not go through the cloud: a Node.js server with no external dependencies runs on the production desk computer and serves the jury tablets, the control desk and the on-set screen over the local network.",
+        "long_description_3": "Each position has its own screen and permissions. Control opens and closes the voting, the jury scores, and production decides when each score is shown. The server saves every score to disk before confirming it and, if a device loses its connection, it reconnects on its own and recovers the state.",
+        "details": [
+          "Jury tablets: scoring in rounds of up to 4 contestants; each jury member only sees their own scores.",
+          "Control desk: picks who is being scored, opens and closes the round, and flags missing scores before closing.",
+          "Production desk: follows the votes live and runs the on-set screen, revealing scores and standings in whatever order it chooses.",
+          "On-set screen in React with an animated reveal; the server only sends it what has already been revealed.",
+          "Real time over the local network with Server-Sent Events, connection-loss detection and automatic reconnection.",
+          "Every change saved to disk, an action log, backups when each round closes, and JSON and CSV export.",
+          "Shared whiteboard for the jury to annotate contestants' photos from their tablets.",
+          "Server packaged as a Windows executable, with end-to-end tests and a rehearsal mode with virtual jurors.",
+          "Public website with audience favourite voting, and an admin panel with roles, contestants, call-ups and voting rounds."
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Server-Sent Events",
+          "Supabase",
+          "Tailwind CSS",
+          "Vite",
+          "Playwright"
+        ],
+        "image": "assets/images/projects/gran-audicion.avif",
+        "gallery_note": "Screenshots of the on-set system with fictitious contestants, jury and scores.",
+        "gallery": [
+          {
+            "image": "assets/images/projects/gran-audicion-jurado.avif",
+            "caption": "Jury tablet: one card per contestant and the scoring scale"
+          },
+          {
+            "image": "assets/images/projects/gran-audicion-control.avif",
+            "caption": "Control desk: choosing the contestants for the round and launching the vote"
+          },
+          {
+            "image": "assets/images/projects/gran-audicion-realizacion.avif",
+            "caption": "Production desk: live votes and a missing-score warning"
+          },
+          {
+            "image": "assets/images/projects/gran-audicion-pantalla.avif",
+            "caption": "On-set screen: revealing the jury's scores and average"
+          }
+        ]
+      },
+      {
         "id": 7,
         "company": "Financial sector company",
         "title": "Mandatory Training Management",

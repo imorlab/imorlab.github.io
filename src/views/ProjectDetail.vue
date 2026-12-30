@@ -117,7 +117,7 @@
               <span class="w-1 h-8 bg-accent rounded-full"></span>
               {{ $t('projects.gallery') }}
             </h2>
-            <p class="text-gray-600 dark:text-gray-300 text-left mb-6">{{ $t('projects.galleryNote') }}</p>
+            <p class="text-gray-600 dark:text-gray-300 text-left mb-6">{{ project.gallery_note || $t('projects.galleryNote') }}</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <figure v-for="shot in project.gallery" :key="shot.image">
                 <a :href="getImageUrl(shot.image)" target="_blank" rel="noopener" class="block rounded-lg overflow-hidden border border-accent/30 hover:border-accent transition-colors duration-300">

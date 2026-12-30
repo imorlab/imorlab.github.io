@@ -395,6 +395,57 @@
         "demo": "expoStand"
       },
       {
+        "id": 8,
+        "company": "La Gran Audición · Canal Sur",
+        "title": "Web y Votación en Plató para un Talent Show",
+        "description": "Web, panel de administración y sistema de votación en plató de La Gran Audición, el talent show musical de Canal Sur. El jurado puntúa desde tablets, y control y realización trabajan en red local, sin depender de internet durante la grabación.",
+        "url": "https://lagranaudicion.com/",
+        "long_description": "La Gran Audición es un talent show de teatro musical producido por beon. Entertainment y Canal Sur Televisión. La web pública, el panel de administración y el backend en Supabase los desarrollamos entre dos personas; el sistema de votación en plató lo desarrollé yo.",
+        "long_description_2": "En el plató no había una conexión a internet fiable, y un corte o un retardo de la red afectaba directamente a la grabación. Por eso la votación no pasa por la nube: un servidor en Node.js, sin dependencias externas, corre en el ordenador de realización y da servicio a las tablets del jurado, al control y a la pantalla del plató por la red local.",
+        "long_description_3": "Cada puesto tiene su pantalla y sus permisos. Control abre y cierra las votaciones, el jurado puntúa y realización decide cuándo se enseña cada nota. El servidor guarda cada nota en disco antes de confirmarla y, si un dispositivo pierde la conexión, se reconecta solo y recupera el estado.",
+        "details": [
+          "Tablets del jurado: puntuación por rondas de hasta 4 concursantes; cada jurado solo ve sus propias notas.",
+          "Control: elige quién se vota, abre y cierra la ronda y avisa de qué notas faltan antes de cerrar.",
+          "Realización: sigue los votos en directo y maneja la pantalla del plató, revelando notas y clasificación en el orden que decida.",
+          "Pantalla del plató en React con el revelado animado; el servidor solo le envía lo que ya se ha revelado.",
+          "Tiempo real en red local con Server-Sent Events, detección de cortes y reconexión automática.",
+          "Guardado en disco de cada cambio, registro de acciones, copias al cerrar cada ronda y exportación a JSON y CSV.",
+          "Pizarra compartida para que el jurado anote sobre las fotos de los concursantes desde las tablets.",
+          "Servidor empaquetado como ejecutable de Windows, con pruebas de extremo a extremo y un simulacro con jurados virtuales para ensayar.",
+          "Web pública con votación del favorito del público y panel de administración con roles, concursantes, convocatorias y rondas de votación."
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Server-Sent Events",
+          "Supabase",
+          "Tailwind CSS",
+          "Vite",
+          "Playwright"
+        ],
+        "image": "assets/images/projects/gran-audicion.avif",
+        "gallery_note": "Capturas del sistema de plató con concursantes, jurado y notas ficticios.",
+        "gallery": [
+          {
+            "image": "assets/images/projects/gran-audicion-jurado.avif",
+            "caption": "Tablet del jurado: una tarjeta por concursante y la escala de notas"
+          },
+          {
+            "image": "assets/images/projects/gran-audicion-control.avif",
+            "caption": "Control: selección de los concursantes de la ronda y lanzamiento de la votación"
+          },
+          {
+            "image": "assets/images/projects/gran-audicion-realizacion.avif",
+            "caption": "Realización: votos en directo y aviso de la nota que falta"
+          },
+          {
+            "image": "assets/images/projects/gran-audicion-pantalla.avif",
+            "caption": "Pantalla del plató: revelado de las notas y de la media del jurado"
+          }
+        ]
+      },
+      {
         "id": 7,
         "company": "Empresa del sector financiero",
         "title": "Gestión de Formación Obligatoria",
