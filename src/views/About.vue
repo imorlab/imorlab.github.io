@@ -5,6 +5,8 @@
         {{ $t('about.title_first') }} <span class="text-accent">{{ $t('about.title_second') }}</span>
       </h1>
 
+      <CvTriptych class="mb-8" @download="generateAndDownloadCV" />
+
       <!-- Main Grid Layout -->
       <div class="grid lg:grid-cols-2 gap-8">
         <!-- Left Column -->
@@ -226,6 +228,7 @@
 
 <script setup>
 import AskAI from '../components/AskAI.vue'
+import CvTriptych from '../components/CvTriptych/CvTriptych.vue'
 import { usePageMeta } from '../composables/usePageMeta'
 usePageMeta('about', '/about')
 import { Icon } from '@iconify/vue'

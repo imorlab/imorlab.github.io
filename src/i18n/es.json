@@ -330,7 +330,8 @@
           "GSAP",
           "WebGL"
         ],
-        "image": "assets/images/projects/ctx.avif"
+        "image": "assets/images/projects/ctx.avif",
+        "demo": "ticketPlant"
       },
       {
         "id": 6,
@@ -389,7 +390,8 @@
           "Redsys",
           "Business Central"
         ],
-        "image": "assets/images/projects/zigzag.avif"
+        "image": "assets/images/projects/zigzag.avif",
+        "demo": "expoStand"
       },
       {
         "id": 7,
@@ -521,6 +523,63 @@
       }
     ]
   },
+  "ticketPlant": {
+    "title": "Del pago a la entrada, paso a paso",
+    "intro": "Baja y acompaña a un pedido desde que alguien pulsa «Pagar» hasta que recibe su entrada. Es una simulación con pedidos ficticios.",
+    "sceneLabel": "Maqueta 3D: los pedidos avanzan por una cinta por el checkout, el TPV y la emisión de entradas, y un banco envía el aviso de cada cobro.",
+    "loading": "Cargando la maqueta…",
+    "error": "Tu navegador no puede mostrar la maqueta 3D, pero puedes seguir el recorrido en el texto.",
+    "bank": "Banco",
+    "alreadyProcessed": "#{id} ya procesado",
+    "dragHint": "Arrastra para girar",
+    "duplicate": "El banco avisa dos veces",
+    "duplicatePending": "Segundo aviso en camino…",
+    "pause": "Pausar",
+    "play": "Poner en marcha",
+    "stats": {
+      "orders": "Pedidos",
+      "paid": "Cobros confirmados",
+      "issued": "Entradas emitidas",
+      "blocked": "Duplicados bloqueados"
+    },
+    "messages": {
+      "idle": "Con la maqueta en marcha, puedes repetir el fallo las veces que quieras.",
+      "duplicateSent": "El banco repite el aviso del pedido #{id}. Puede ocurrir en cualquier pago online, así que hay que contar con ello.",
+      "duplicateBlocked": "Aviso repetido del pedido #{id}: ya estaba procesado, así que no se emite una segunda entrada."
+    },
+    "steps": {
+      "plant": {
+        "kicker": "La planta",
+        "title": "Vender una entrada parece fácil",
+        "text": "Cada caja de la cinta es un pedido. Entre el botón de pagar y el QR intervienen la web, el TPV y el banco, y cualquiera puede fallar o llegar tarde."
+      },
+      "checkout": {
+        "kicker": "Estación 1",
+        "title": "Checkout: el precio lo pone el servidor",
+        "text": "El importe y el IVA se calculan en el servidor, y los datos del pago salen firmados con HMAC-SHA256. Si alguien los altera por el camino, la firma no cuadra."
+      },
+      "payment": {
+        "kicker": "Estación 2",
+        "title": "TPV: pagar no es haber cobrado",
+        "text": "El comprador paga con tarjeta o Bizum en Redsys, fuera de la web. Al volver, el pedido sigue pendiente: que el navegador regrese no demuestra el cobro."
+      },
+      "issue": {
+        "kicker": "Estación 3",
+        "title": "Emisión: solo con el aviso del banco",
+        "text": "El pedido espera la notificación del banco. Cuando llega, se comprueba la firma, se marca como pagado y se emite la entrada con su QR."
+      },
+      "fault": {
+        "kicker": "La avería",
+        "title": "¿Y si el banco avisa dos veces?",
+        "text": "Un mismo cobro puede notificarse más de una vez. Sin protección, saldrían dos entradas por un solo pago. Aquí el segundo aviso rebota: ese pedido ya estaba procesado."
+      },
+      "result": {
+        "kicker": "El resultado",
+        "title": "Más de 7.000 entradas emitidas",
+        "text": "Es el flujo que diseñé y programé para CTx, en solitario y desde cero. Estos contadores son de la simulación; la maqueta sigue en marcha para que la gires y la pruebes."
+      }
+    }
+  },
   "contact": {
     "title": "Contacto",
     "getInTouch": "¿Interesado en trabajar juntos? Ponte en contacto conmigo",
@@ -580,5 +639,76 @@
     "accept": "Aceptar",
     "reject": "Rechazar",
     "settings": "Configurar cookies"
+  },
+  "umbral": {
+    "navLabel": "Secciones del portfolio",
+    "sceneHint": "Arrastra para girar",
+    "pause": "Pausar la animación",
+    "play": "Reanudar la animación",
+    "places": {
+      "about": {
+        "name": "Sobre mí",
+        "hint": "Experiencia y habilidades"
+      },
+      "projects": {
+        "name": "Proyectos",
+        "hint": "Trabajo profesional y personal"
+      },
+      "ctx": {
+        "name": "CTx",
+        "hint": "Un congreso con venta de entradas"
+      },
+      "contact": {
+        "name": "Contacto",
+        "hint": "Escríbeme"
+      }
+    }
+  },
+  "expoStand": {
+    "title": "La plataforma, montada como un stand",
+    "intro": "Cinco capas que encajan de abajo arriba. Sepáralas o elige una para ver de qué se encarga.",
+    "sceneLabel": "Maqueta 3D de un stand de feria formado por cinco capas: tarima, paredes, mostrador, mesa con un plano y oficina superior. Cada una representa una parte de la plataforma.",
+    "loading": "Cargando la maqueta…",
+    "error": "No se ha podido cargar la maqueta 3D. Las explicaciones siguen disponibles.",
+    "dragHint": "Arrastra para girar",
+    "slider": "Separación de las capas",
+    "assembled": "Montado",
+    "exploded": "Separado",
+    "layers": {
+      "base": {
+        "piece": "Tarima",
+        "name": "Base en Laravel",
+        "text": "Todo se apoya aquí. Desarrollé la plataforma en solitario y desde cero con Laravel."
+      },
+      "web": {
+        "piece": "Paredes",
+        "name": "Web pública en 5 idiomas",
+        "text": "Un panel por idioma: español, inglés, francés, italiano y portugués, con rutas propias. La web también capta leads con el dossier, el manual de expositor, la preventa, el descuento de Renfe y el contacto."
+      },
+      "tickets": {
+        "piece": "Mostrador",
+        "name": "Venta de entradas",
+        "text": "Las entradas se pagan con Redsys. Hay tres modalidades, una por cada entrada del mostrador: Marcas y Franquiciados, Proveedores Retail y solo Fiesta. La ZigZag Party es un extra opcional."
+      },
+      "map": {
+        "piece": "Mesa",
+        "name": "Plano interactivo 2D/3D",
+        "text": "Muestra la disponibilidad de los 47 stands de la 2ª edición, con filtros por tamaño y búsqueda por expositor. En esta mesa están los 47; su distribución y sus colores son orientativos."
+      },
+      "office": {
+        "piece": "Oficina",
+        "name": "Administración y facturación",
+        "text": "Desde el panel se gestionan leads, pedidos, códigos promocionales, expositores y encuestas. La facturación está integrada con Business Central; me coordiné directamente con el proveedor del ERP."
+      }
+    }
+  },
+  "cvTriptych": {
+    "title": "Resumen del CV",
+    "open": "Abrir el tríptico",
+    "close": "Cerrar",
+    "closeLabel": "Cerrar el tríptico",
+    "projects": "Proyectos con pagos",
+    "work": "Cómo trabajo",
+    "workNote": "A diario, con Claude Code"
   }
 }

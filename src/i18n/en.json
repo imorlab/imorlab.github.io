@@ -310,7 +310,8 @@
           "Animations: a generative WebGL background, GSAP + ScrollTrigger scroll animations and letter-by-letter word rotation with Alpine.js."
         ],
         "technologies": ["Laravel", "Livewire", "Alpine.js", "Tailwind CSS", "Redsys", "GSAP", "WebGL"],
-        "image": "assets/images/projects/ctx.avif"
+        "image": "assets/images/projects/ctx.avif",
+        "demo": "ticketPlant"
       },
       {
         "id": 6,
@@ -355,7 +356,8 @@
           "Fair panel: exhibitors by edition, stand map, visitor and exhibitor surveys, and users."
         ],
         "technologies": ["Laravel", "Redsys", "Business Central"],
-        "image": "assets/images/projects/zigzag.avif"
+        "image": "assets/images/projects/zigzag.avif",
+        "demo": "expoStand"
       },
       {
         "id": 7,
@@ -457,6 +459,63 @@
       }
     ]
   },
+  "ticketPlant": {
+    "title": "From payment to ticket, step by step",
+    "intro": "Scroll down and follow an order from the moment someone clicks “Pay” until they get their ticket. This is a simulation with made-up orders.",
+    "sceneLabel": "3D model: orders move along a belt through checkout, the payment terminal and ticket issuing, while a bank sends a notification for each payment.",
+    "loading": "Loading the model…",
+    "error": "Your browser can't display the 3D model, but you can follow the tour in the text.",
+    "bank": "Bank",
+    "alreadyProcessed": "#{id} already processed",
+    "dragHint": "Drag to rotate",
+    "duplicate": "Bank notifies twice",
+    "duplicatePending": "Second notification on its way…",
+    "pause": "Pause",
+    "play": "Start",
+    "stats": {
+      "orders": "Orders",
+      "paid": "Confirmed payments",
+      "issued": "Tickets issued",
+      "blocked": "Duplicates blocked"
+    },
+    "messages": {
+      "idle": "While the model is running, you can repeat the fault as many times as you like.",
+      "duplicateSent": "The bank repeats the notification for order #{id}. It can happen with any online payment, so the system has to expect it.",
+      "duplicateBlocked": "Repeated notification for order #{id}: it was already processed, so no second ticket is issued."
+    },
+    "steps": {
+      "plant": {
+        "kicker": "The plant",
+        "title": "Selling a ticket looks easy",
+        "text": "Each box on the belt is an order. Between the pay button and the QR code there is the website, the payment terminal and the bank, and any of them can fail or arrive late."
+      },
+      "checkout": {
+        "kicker": "Station 1",
+        "title": "Checkout: the server sets the price",
+        "text": "The amount and VAT are calculated on the server, and the payment data is signed with HMAC-SHA256. If anyone alters it along the way, the signature no longer matches."
+      },
+      "payment": {
+        "kicker": "Station 2",
+        "title": "Terminal: paying isn't getting paid",
+        "text": "The buyer pays by card or Bizum on Redsys, outside the website. When they return, the order is still pending: the browser coming back doesn't prove the payment."
+      },
+      "issue": {
+        "kicker": "Station 3",
+        "title": "Issuing: only on the bank's notice",
+        "text": "The order waits for the bank's notification. When it arrives, the signature is checked, the order is marked as paid and the ticket is issued with its QR code."
+      },
+      "fault": {
+        "kicker": "The fault",
+        "title": "What if the bank notifies twice?",
+        "text": "A single payment can be notified more than once. Without protection, one payment would produce two tickets. Here the second notification bounces off: that order was already processed."
+      },
+      "result": {
+        "kicker": "The result",
+        "title": "Over 7,000 tickets issued",
+        "text": "This is the flow I designed and built for CTx, solo and from scratch. These counters belong to the simulation; the model keeps running so you can rotate it and try it out."
+      }
+    }
+  },
   "contact": {
     "title": "Contact",
     "getInTouch": "Interested in working together? Get in touch with me",
@@ -516,5 +575,76 @@
     "accept": "Accept",
     "reject": "Reject",
     "settings": "Cookie settings"
+  },
+  "umbral": {
+    "navLabel": "Portfolio sections",
+    "sceneHint": "Drag to rotate",
+    "pause": "Pause animation",
+    "play": "Resume animation",
+    "places": {
+      "about": {
+        "name": "About me",
+        "hint": "Experience and skills"
+      },
+      "projects": {
+        "name": "Projects",
+        "hint": "Professional and personal work"
+      },
+      "ctx": {
+        "name": "CTx",
+        "hint": "A conference with ticket sales"
+      },
+      "contact": {
+        "name": "Contact",
+        "hint": "Write to me"
+      }
+    }
+  },
+  "expoStand": {
+    "title": "The platform, built like a trade fair stand",
+    "intro": "Five layers that fit together from the ground up. Separate them or pick one to see what it takes care of.",
+    "sceneLabel": "3D model of a trade fair stand made of five layers: platform, walls, counter, table with a floor plan and upper office. Each one represents a part of the platform.",
+    "loading": "Loading the model…",
+    "error": "The 3D model could not be loaded. The explanations are still available.",
+    "dragHint": "Drag to rotate",
+    "slider": "Layer separation",
+    "assembled": "Assembled",
+    "exploded": "Separated",
+    "layers": {
+      "base": {
+        "piece": "Floor",
+        "name": "Laravel foundation",
+        "text": "Everything rests on this. I built the platform solo and from scratch with Laravel."
+      },
+      "web": {
+        "piece": "Walls",
+        "name": "Public website in 5 languages",
+        "text": "One panel per language: Spanish, English, French, Italian and Portuguese, each with its own routes. The website also captures leads through the dossier, the exhibitor manual, the presale, the Renfe discount and the contact form."
+      },
+      "tickets": {
+        "piece": "Counter",
+        "name": "Ticket sales",
+        "text": "Tickets are paid with Redsys. There are three types, one for each ticket on the counter: Brands and Franchisees, Retail Suppliers and Party only. The ZigZag Party is an optional extra."
+      },
+      "map": {
+        "piece": "Table",
+        "name": "Interactive 2D/3D map",
+        "text": "It shows availability for the 47 stands of the 2nd edition, with filters by size and search by exhibitor. All 47 are on this table; their layout and colours are only indicative."
+      },
+      "office": {
+        "piece": "Office",
+        "name": "Administration and invoicing",
+        "text": "The panel manages leads, orders, promo codes, exhibitors and surveys. Invoicing is integrated with Business Central; I coordinated directly with the ERP provider."
+      }
+    }
+  },
+  "cvTriptych": {
+    "title": "CV at a glance",
+    "open": "Open the leaflet",
+    "close": "Close",
+    "closeLabel": "Close the leaflet",
+    "projects": "Projects with payments",
+    "work": "How I work",
+    "workNote": "Every day, with Claude Code"
   }
 }

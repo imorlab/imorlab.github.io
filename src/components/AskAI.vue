@@ -3,7 +3,7 @@
     <p class="text-sm uppercase tracking-wider text-gray-400 dark:text-gray-400 mb-3">
       {{ $t(title) }}
     </p>
-    <div class="flex flex-wrap lg:flex-nowrap gap-2" :class="align === 'center' ? 'justify-center' : 'justify-center md:justify-start'">
+    <div class="flex flex-wrap lg:flex-nowrap gap-2" :class="align === 'center' ? 'justify-center' : 'justify-center lg:justify-start'">
       <a
         v-for="provider in providers"
         :key="provider.id"

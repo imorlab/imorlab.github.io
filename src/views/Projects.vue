@@ -5,46 +5,19 @@
     </div>
 
     <!-- Proyectos Principales (primeros 3) -->
-    <div class="relative flex flex-col items-center justify-center px-4 space-y-16 overflow-x-hidden">
+    <div class="relative flex flex-col items-center justify-center px-4 space-y-16">
       <article
         v-for="(project, index) in mainProjects"
         :key="project.id"
         class="bg-gray-800/10 dark:bg-gray-500/10 p-4 md:p-8 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.01] transform"
       >
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <!-- MacBook Pro Container -->
-          <div
-            class="relative w-full max-w-4xl mx-auto perspective"
+          <BrowserFrame
+            :url="project.url"
+            :image="getImageUrl(project.image)"
+            :alt="project.title"
             :class="index % 2 === 0 ? 'lg:order-1' : 'lg:order-2'"
-          >
-            <div class="macbook">
-              <div class="screen-container">
-                <div class="notch"><div class="camera"></div></div>
-                <div class="screen overflow-hidden relative">
-                  <div class="absolute inset-0 flex items-center justify-center">
-                    <div class="hidden md:block relative" style="transform: scale(0.27);">
-                      <iframe
-                        :src="project.url"
-                        class="hidden md:block w-[1920px] h-[1130px] border-0"
-                        style="transform-origin: 0 0;"
-                        allowfullscreen
-                        loading="lazy"
-                        :title="project.title"
-                        sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
-                      ></iframe>
-                    </div>
-                    <div class="md:hidden relative w-full h-full">
-                      <img :src="getImageUrl(project.image)" :alt="project.title" class="w-full h-full object-cover object-top">
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="base">
-                <div class="base-top"></div>
-                <div class="base-bottom"></div>
-              </div>
-            </div>
-          </div>
+          />
 
           <!-- Project Description -->
           <div
@@ -192,6 +165,7 @@ import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import gsap from 'gsap';
+import BrowserFrame from '../components/BrowserFrame.vue';
 import { usePageMeta } from '../composables/usePageMeta';
 import { useLocalePath } from '../composables/useLocalePath';
 
@@ -217,13 +191,6 @@ const goToProjectDetail = (projectId) => {
 };
 
 onMounted(() => {
-  // Animación del MacBook
-  gsap.from('.macbook', {
-    rotateX: 45,
-    duration: 1.5,
-    ease: 'power2.out'
-  })
-
   // Animación de los MacBook mini
   gsap.from('.macbook-mini', {
     rotateX: 30,
@@ -264,38 +231,6 @@ onMounted(() => {
 <style scoped>
 .perspective {
   perspective: 1000px;
-}
-
-.macbook {
-  @apply relative w-full aspect-[16/10];
-  transform-style: preserve-3d;
-  transform: rotateX(5deg);
-}
-
-.screen-container {
-  @apply relative w-full h-full bg-gray-800 rounded-[20px] p-[2%] shadow-2xl;
-  border: 2px solid #2a2a2a;
-  background: linear-gradient(to bottom, #424242, #363636);
-}
-
-.notch {
-  @apply absolute top-0 left-1/2 -translate-x-1/2 w-[15%] h-[10px] bg-gray-800 rounded-b-lg z-10;
-  border: 2px solid #2a2a2a;
-  border-top: none;
-  background: linear-gradient(to bottom, #363636, #2a2a2a);
-}
-
-.camera {
-  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[8px] h-[8px] rounded-full;
-  background: #1a1a1a;
-  box-shadow: inset 0 0 2px rgba(255,255,255,0.2);
-}
-
-.screen {
-  @apply w-full h-full rounded-[10px] overflow-hidden;
-  @apply bg-gray-950 dark:bg-gray-950;
-  @apply bg-white/90 dark:bg-gray-950;
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
 }
 
 .terminal {
@@ -368,24 +303,6 @@ onMounted(() => {
   @apply inline-block overflow-hidden border-r-2 whitespace-nowrap;
   @apply border-accent/70 dark:border-accent;
   animation: blink 0.75s step-end infinite;
-}
-
-.base {
-  @apply absolute -bottom-3 left-1/2 transform -translate-x-1/2;
-  width: 120%;
-}
-
-.base-top {
-  @apply h-3 bg-gray-800 rounded-b-lg;
-  border: 2px solid #2a2a2a;
-  border-top: none;
-  background: linear-gradient(to bottom, #363636, #2a2a2a);
-}
-
-.base-bottom {
-  @apply h-1 bg-gray-700 rounded-lg mx-auto;
-  width: 20%;
-  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
 }
 
 @keyframes blink {

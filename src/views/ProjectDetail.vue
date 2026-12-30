@@ -32,51 +32,18 @@
     <!-- Project Content -->
     <div v-else class="px-4 max-w-6xl mx-auto">
       <!-- Hero Section -->
-      <div class="bg-gray-800/10 dark:bg-gray-500/10 rounded-2xl overflow-hidden shadow-2xl mb-12">
-        <!-- MacBook Pro Container Large -->
-        <div class="relative w-full perspective p-6 md:p-12 pb-0 md:pb-0">
-          <div class="macbook-large mx-auto max-w-2xl">
-            <div class="screen-container-large">
-              <div class="notch-large"><div class="camera-large"></div></div>
-              <div class="screen-large overflow-hidden relative">
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <!-- Show iframe for normal projects, image for maintenance or private (no url) projects -->
-                  <div v-if="project.url && !project.maintenance" class="hidden md:block relative" style="transform: scale(0.35);">
-                    <iframe
-                      :src="project.url"
-                      class="hidden md:block w-[1920px] h-[1080px] border-0"
-                      style="transform-origin: 0 0;"
-                      allowfullscreen
-                      loading="lazy"
-                      :title="project.title"
-                      sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
-                    ></iframe>
-                  </div>
-                  <div v-else class="hidden md:block w-full h-full">
-                    <img :src="getImageUrl(project.image)" :alt="project.title" class="w-full h-full object-cover object-top">
-                  </div>
-                  <div class="md:hidden relative w-full h-full">
-                    <img :src="getImageUrl(project.image)" :alt="project.title" class="w-full h-full object-cover object-top">
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="base-large">
-              <div class="base-top-large"></div>
-              <div class="base-bottom-large"></div>
-            </div>
-          </div>
-        </div>
+      <div class="bg-gray-800/10 dark:bg-gray-500/10 rounded-2xl shadow-2xl mb-12 p-5 md:p-8 lg:p-12 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <BrowserFrame :url="project.url" :image="getImageUrl(project.image)" :alt="project.title" class="lg:order-2" />
 
         <!-- Project Header -->
-        <div class="p-8 md:p-12 text-center">
+        <div class="text-center lg:text-left">
           <span class="inline-block text-accent font-semibold mb-2 text-lg">{{ project.company }}</span>
-          <h1 class="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-4">{{ project.title }}</h1>
-          <p class="text-gray-600 dark:text-gray-300 text-lg md:text-xl max-w-3xl mx-auto mb-8">{{ project.description }}</p>
+          <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">{{ project.title }}</h1>
+          <p class="text-gray-600 dark:text-gray-300 text-lg mb-8">{{ project.description }}</p>
           
           <!-- CTA Buttons -->
           <p v-if="!project.url" class="text-sm text-gray-500 dark:text-gray-400">{{ $t('projects.privateApp') }}</p>
-          <div v-else-if="!project.maintenance" class="flex flex-wrap justify-center gap-4">
+          <div v-else-if="!project.maintenance" class="flex flex-wrap justify-center lg:justify-start gap-4">
             <a
               :href="project.url"
               target="_blank"
@@ -93,6 +60,16 @@
             </a>
           </div>
         </div>
+      </div>
+
+      <!-- Maqueta interactiva del proyecto. En móvil va de borde a borde: -mx-12 compensa los márgenes de #app y de la página. -->
+      <div v-if="DEMOS[project.demo]" class="bg-gray-800/10 dark:bg-gray-500/10 -mx-12 sm:mx-0 sm:rounded-xl py-8 lg:px-8 shadow-lg mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4 px-5 md:px-8 lg:px-0 flex items-center gap-3 text-left">
+          <span class="w-1 h-8 bg-accent rounded-full flex-shrink-0"></span>
+          {{ $t(`${project.demo}.title`) }}
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300 sm:text-lg text-left max-w-3xl mb-6 px-5 md:px-8 lg:px-0">{{ $t(`${project.demo}.intro`) }}</p>
+        <component :is="DEMOS[project.demo]" />
       </div>
 
       <!-- Project Details -->
@@ -260,12 +237,18 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue';
+import { computed, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import gsap from 'gsap';
+import BrowserFrame from '../components/BrowserFrame.vue';
 import { usePageMeta } from '../composables/usePageMeta';
 import { useLocalePath } from '../composables/useLocalePath';
+
+// Maqueta de cada ficha según su campo `demo` en i18n: cada una en su chunk, fuera del bundle principal.
+const DEMOS = {
+  ticketPlant: defineAsyncComponent(() => import('../components/TicketPlant/TicketPlant.vue')),
+  expoStand: defineAsyncComponent(() => import('../components/ExpoStand/ExpoStand.vue'))
+};
 
 const route = useRoute();
 const router = useRouter();
@@ -309,70 +292,4 @@ usePageMeta(
     description: computed(() => project.value?.description || t('meta.projects.description'))
   }
 );
-
-onMounted(() => {
-  // Animación de entrada solo para el MacBook
-  gsap.from('.macbook-large', {
-    rotateX: 45,
-    opacity: 0,
-    duration: 1.5,
-    ease: 'power2.out'
-  });
-});
 </script>
-
-<style scoped>
-.perspective {
-  perspective: 1000px;
-}
-
-/* MacBook Large Styles */
-.macbook-large {
-  @apply relative w-full aspect-[16/10];
-  transform-style: preserve-3d;
-  transform: rotateX(5deg);
-}
-
-.screen-container-large {
-  @apply relative w-full h-full bg-gray-800 rounded-[20px] p-[2%] shadow-2xl;
-  border: 2px solid #2a2a2a;
-  background: linear-gradient(to bottom, #424242, #363636);
-}
-
-.notch-large {
-  @apply absolute top-0 left-1/2 -translate-x-1/2 w-[15%] h-[10px] bg-gray-800 rounded-b-lg z-10;
-  border: 2px solid #2a2a2a;
-  border-top: none;
-  background: linear-gradient(to bottom, #363636, #2a2a2a);
-}
-
-.camera-large {
-  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[8px] h-[8px] rounded-full;
-  background: #1a1a1a;
-  box-shadow: inset 0 0 2px rgba(255,255,255,0.2);
-}
-
-.screen-large {
-  @apply w-full h-full rounded-[10px] overflow-hidden;
-  @apply bg-white/90 dark:bg-gray-950;
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
-}
-
-.base-large {
-  @apply absolute -bottom-3 left-1/2 transform -translate-x-1/2;
-  width: 120%;
-}
-
-.base-top-large {
-  @apply h-3 bg-gray-800 rounded-b-lg;
-  border: 2px solid #2a2a2a;
-  border-top: none;
-  background: linear-gradient(to bottom, #363636, #2a2a2a);
-}
-
-.base-bottom-large {
-  @apply h-1 bg-gray-700 rounded-lg mx-auto;
-  width: 20%;
-  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
-}
-</style>
