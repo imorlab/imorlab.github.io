@@ -323,9 +323,9 @@
         "long_description_2": "Groups of more than 9 people book by paying a €10 per person deposit through Redsys. In about 6 months, since the first payment in June 2026, almost 100 group bookings have gone through that flow, with over 1,400 diners and €14,000 in deposits.",
         "long_description_3": "It is a React + Vite SPA (with Rolldown) with Supabase as the backend (PostgreSQL, Auth, Realtime and Edge Functions). Critical business logic lives in Edge Functions, isolated from the client. On the frontend, each page is its own chunk with route preloading, and a Three.js layer stays mounted between navigations.",
         "details": [
-          "Group bookings with an online deposit: €10 per person for groups of more than 9 diners, charged through Redsys.",
+          "Group bookings with an online deposit: €10 per person for groups of more than 9 diners, charged through Redsys. The table is confirmed once the payment arrives.",
           "Server-side booking logic: an Edge Function evaluates availability and either confirms the booking or offers the waitlist. The calendar, built from scratch in React, validates closed dates synced with Supabase.",
-          "Waitlist with automatic promotion: when a spot opens up, the server notifies the first person on the list, with no polling or cron in the frontend.",
+          "Waitlist with automatic promotion: when a table opens up, the server assigns it to the next group on the list and emails them, with no polling or cron in the frontend. If they do not confirm it 24 hours ahead, it is freed again.",
           "Billing with filters by date and concept, and CSV export.",
           "Bank reconciliation: the order number in the panel matches the one in the Redsys settlement.",
           "Single-use QR loyalty system: signing up for the afternoon sessions (tardeo) generates a unique token per user, redeemed on site with a camera scanner (native BarcodeDetector, with html5-qrcode as fallback) that detects already-used ones.",
@@ -674,15 +674,18 @@
     "queueTag": "Waiting: {count} of {limit}",
     "server": "Server log",
     "attend": "Confirm table {table} via WhatsApp",
+    "expire": "Miss the deadline",
     "log": {
       "start": "The room starts half full. Tables 3, 4 and 7 are free.",
       "booked": "There is room: the server confirms table {table} for {size} people.",
-      "bookedDeposit": "There is room and the €{deposit} deposit is paid: the server confirms table {table} for {size} people.",
+      "bookedDeposit": "There is room. Once the €{deposit} payment arrives, the server confirms table {table} for {size} people.",
       "waitlisted": "No table left for {size} people: the server offers the waiting list. Position {position}.",
       "queueFull": "No table left, and only {limit} groups can wait in this model. Make a table cancel.",
       "cancelled": "Table {table} cancels and is now free. Nobody is waiting.",
       "cancelledNoFit": "Table {table} cancels, but no waiting group fits it. It stays free.",
-      "promoted": "Table {table} cancels: the server notifies the first group on the list that fits, a party of {size}.",
+      "promoted": "Table {table} cancels: the server assigns it to the first group on the list that fits, a party of {size}, and emails them. They must confirm it 24 hours ahead.",
+      "expired": "24 hours to go and table {table} is still unconfirmed: the server frees it again.",
+      "expiredPromoted": "24 hours to go and table {table} is still unconfirmed: the server frees it and assigns it to the next group that fits, a party of {size}. It emails them.",
       "attending": "The customer at table {table} confirms they are coming via WhatsApp."
     }
   },

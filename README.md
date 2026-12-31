@@ -96,7 +96,7 @@ Para generar el CV, simplemente:
 | `contact_error` | Fallo al enviar el formulario | `form` |
 | `cv_download` | Descarga del CV en PDF (`src/components/CvGenerator.js`) | — |
 | `project_visit` | Clic en "Visitar sitio" de un proyecto | `project_id`, `project_name`, `link_url` |
-| `demo_interaction` | Uso de una pieza interactiva: `ticket_plant` (pausar, repetir el fallo, ir a una estación, llegar al final del recorrido), `expo_stand` (`assemble`, `separate`, `slider`, `layer_*`), `dinner_show` (`book`, `waitlist`, `cancel`, `pause`, `resume`, `reset`) o `cv_triptych` (`open`, `close`) | `demo`, `action` |
+| `demo_interaction` | Uso de una pieza interactiva: `ticket_plant` (pausar, repetir el fallo, ir a una estación, llegar al final del recorrido), `expo_stand` (`assemble`, `separate`, `slider`, `layer_*`), `dinner_show` (`book`, `waitlist`, `cancel`, `expire`, `pause`, `resume`, `reset`) o `cv_triptych` (`open`, `close`) | `demo`, `action` |
 | `social_click` | Clic en LinkedIn / GitHub | `network`, `link_url` |
 | `ask_ai` | Clic en "Pregunta a la IA" | `provider`, `link_url` |
 | `cta_click` | Botones de la portada (`about`, `contact`) y edificios de la isla 3D (`island_about`, `island_projects`, `island_ctx`, `island_contact`) | `cta` |

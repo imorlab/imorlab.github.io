@@ -44,16 +44,31 @@ export function book(room, size) {
   return { type: 'waitlisted', size, position: room.queue.length }
 }
 
-/** Cancela una mesa. Pasa a ocuparla el primero de la lista que quepa; null si ya estaba libre. */
+/** Libera una mesa y se la asigna al primero de la lista que quepa, si lo hay. */
+function release(room, table) {
+  table.group = null
+  const next = room.queue.findIndex((group) => group.size <= table.seats)
+  if (next < 0) return null
+  const [group] = room.queue.splice(next, 1)
+  // Quien llega desde la lista debe confirmar 24 horas antes (ver `expire`)
+  group.mustConfirm = true
+  table.group = group
+  return group
+}
+
+/** Cancela una mesa; null si ya estaba libre. */
 export function cancel(room, number) {
   const table = room.tables[number - 1]
   if (!table.group) return null
-  table.group = null
+  const next = release(room, table)
+  if (next) return { type: 'promoted', table: number, size: next.size }
+  return { type: room.queue.length ? 'cancelledNoFit' : 'cancelled', table: number }
+}
 
-  const next = room.queue.findIndex((group) => group.size <= table.seats)
-  if (next < 0) return { type: room.queue.length ? 'cancelledNoFit' : 'cancelled', table: number }
-  ;[table.group] = room.queue.splice(next, 1)
-  return { type: 'promoted', table: number, size: table.group.size }
+/** Vence el plazo de una mesa asignada desde la lista sin que el grupo la confirme: se libera de nuevo. */
+export function expire(room, table) {
+  const next = release(room, table)
+  return next ? { type: 'expiredPromoted', table: table.number, size: next.size } : { type: 'expired', table: table.number }
 }
 
 /** Mesa del último grupo sentado que aún no ha confirmado su asistencia. */

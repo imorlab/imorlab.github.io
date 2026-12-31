@@ -62,9 +62,9 @@ Uso Claude Code a diario con una arquitectura multiagente. Así pasa una tarea d
 - PopStars Madrid es un restaurante de cena con espectáculo en Madrid. Desarrollé su plataforma en solitario y desde cero, panel incluido, con React y Supabase, y la mantengo en producción.
 - Los grupos de más de 9 personas reservan pagando con Redsys un depósito de 10 € por persona. En unos 6 meses, desde el primer cobro en junio de 2026, han pasado por ese flujo casi 100 reservas de grupo, con más de 1.400 comensales y 14.000 € en depósitos.
 - Es una SPA en React + Vite (con Rolldown) y Supabase como backend (PostgreSQL, Auth, Realtime y Edge Functions). La lógica de negocio crítica vive en Edge Functions, aislada del cliente. En el frontend, cada página es un chunk propio con precarga de rutas, y una capa de Three.js se mantiene montada entre navegaciones.
-- Reservas de grupo con depósito online: 10 € por persona para grupos de más de 9 comensales, cobrados con Redsys.
+- Reservas de grupo con depósito online: 10 € por persona para grupos de más de 9 comensales, cobrados con Redsys. La mesa se confirma al recibir el pago.
 - Reservas con lógica en servidor: una Edge Function evalúa la disponibilidad y confirma la reserva o propone la lista de espera. El calendario, hecho desde cero en React, valida las fechas cerradas sincronizadas con Supabase.
-- Lista de espera con promoción automática: cuando se libera una plaza, el servidor avisa al primero de la lista, sin polling ni cron en el frontend.
+- Lista de espera con promoción automática: cuando se libera una mesa, el servidor la asigna al siguiente de la lista y le avisa por correo, sin polling ni cron en el frontend. Si no la confirma 24 horas antes, vuelve a liberarse.
 - Facturación con filtro por fecha y concepto y exportación a CSV.
 - Conciliación con el banco: el número de pedido del panel coincide con el de la liquidación de Redsys.
 - Fidelización con QR de un solo uso: el registro de tardeo genera un token único por usuario, que se canjea en sala con un escáner de cámara (BarcodeDetector nativo, con html5-qrcode como alternativa) que detecta los ya usados.
@@ -240,9 +240,9 @@ I use Claude Code every day with a multi-agent architecture. This is how a task 
 - PopStars Madrid is a dinner-show restaurant in Madrid. I built its platform solo and from scratch, panel included, with React and Supabase, and I maintain it in production.
 - Groups of more than 9 people book by paying a €10 per person deposit through Redsys. In about 6 months, since the first payment in June 2026, almost 100 group bookings have gone through that flow, with over 1,400 diners and €14,000 in deposits.
 - It is a React + Vite SPA (with Rolldown) with Supabase as the backend (PostgreSQL, Auth, Realtime and Edge Functions). Critical business logic lives in Edge Functions, isolated from the client. On the frontend, each page is its own chunk with route preloading, and a Three.js layer stays mounted between navigations.
-- Group bookings with an online deposit: €10 per person for groups of more than 9 diners, charged through Redsys.
+- Group bookings with an online deposit: €10 per person for groups of more than 9 diners, charged through Redsys. The table is confirmed once the payment arrives.
 - Server-side booking logic: an Edge Function evaluates availability and either confirms the booking or offers the waitlist. The calendar, built from scratch in React, validates closed dates synced with Supabase.
-- Waitlist with automatic promotion: when a spot opens up, the server notifies the first person on the list, with no polling or cron in the frontend.
+- Waitlist with automatic promotion: when a table opens up, the server assigns it to the next group on the list and emails them, with no polling or cron in the frontend. If they do not confirm it 24 hours ahead, it is freed again.
 - Billing with filters by date and concept, and CSV export.
 - Bank reconciliation: the order number in the panel matches the one in the Redsys settlement.
 - Single-use QR loyalty system: signing up for the afternoon sessions (tardeo) generates a unique token per user, redeemed on site with a camera scanner (native BarcodeDetector, with html5-qrcode as fallback) that detects already-used ones.

@@ -343,9 +343,9 @@
         "long_description_2": "Los grupos de más de 9 personas reservan pagando con Redsys un depósito de 10 € por persona. En unos 6 meses, desde el primer cobro en junio de 2026, han pasado por ese flujo casi 100 reservas de grupo, con más de 1.400 comensales y 14.000 € en depósitos.",
         "long_description_3": "Es una SPA en React + Vite (con Rolldown) y Supabase como backend (PostgreSQL, Auth, Realtime y Edge Functions). La lógica de negocio crítica vive en Edge Functions, aislada del cliente. En el frontend, cada página es un chunk propio con precarga de rutas, y una capa de Three.js se mantiene montada entre navegaciones.",
         "details": [
-          "Reservas de grupo con depósito online: 10 € por persona para grupos de más de 9 comensales, cobrados con Redsys.",
+          "Reservas de grupo con depósito online: 10 € por persona para grupos de más de 9 comensales, cobrados con Redsys. La mesa se confirma al recibir el pago.",
           "Reservas con lógica en servidor: una Edge Function evalúa la disponibilidad y confirma la reserva o propone la lista de espera. El calendario, hecho desde cero en React, valida las fechas cerradas sincronizadas con Supabase.",
-          "Lista de espera con promoción automática: cuando se libera una plaza, el servidor avisa al primero de la lista, sin polling ni cron en el frontend.",
+          "Lista de espera con promoción automática: cuando se libera una mesa, el servidor la asigna al siguiente de la lista y le avisa por correo, sin polling ni cron en el frontend. Si no la confirma 24 horas antes, vuelve a liberarse.",
           "Facturación con filtro por fecha y concepto y exportación a CSV.",
           "Conciliación con el banco: el número de pedido del panel coincide con el de la liquidación de Redsys.",
           "Fidelización con QR de un solo uso: el registro de tardeo genera un token único por usuario, que se canjea en sala con un escáner de cámara (BarcodeDetector nativo, con html5-qrcode como alternativa) que detecta los ya usados.",
@@ -738,15 +738,18 @@
     "queueTag": "En espera: {count} de {limit}",
     "server": "Registro del servidor",
     "attend": "Confirmar la mesa {table} por WhatsApp",
+    "expire": "No confirmar a tiempo",
     "log": {
       "start": "La sala empieza a medias. Quedan libres las mesas 3, 4 y 7.",
       "booked": "Hay sitio: el servidor confirma la mesa {table} para {size} personas.",
-      "bookedDeposit": "Hay sitio y el depósito de {deposit} € está pagado: el servidor confirma la mesa {table} para {size} personas.",
+      "bookedDeposit": "Hay sitio. Al recibir el pago de {deposit} €, el servidor confirma la mesa {table} para {size} personas.",
       "waitlisted": "No queda mesa para {size} personas: el servidor propone la lista de espera. Puesto {position}.",
       "queueFull": "No queda mesa y en esta maqueta solo esperan {limit} grupos. Haz que cancele una mesa.",
       "cancelled": "La mesa {table} cancela y queda libre. No hay nadie en espera.",
       "cancelledNoFit": "La mesa {table} cancela, pero ningún grupo en espera cabe en ella. Queda libre.",
-      "promoted": "La mesa {table} cancela: el servidor avisa al primero de la lista que cabe, un grupo de {size} personas.",
+      "promoted": "La mesa {table} cancela: el servidor la asigna al primero de la lista que cabe, un grupo de {size}, y le avisa por correo. Debe confirmarla 24 horas antes.",
+      "expired": "Faltan 24 horas y la mesa {table} sigue sin confirmar: el servidor la libera de nuevo.",
+      "expiredPromoted": "Faltan 24 horas y la mesa {table} sigue sin confirmar: el servidor la libera y la asigna al siguiente que cabe, un grupo de {size}. Le avisa por correo.",
       "attending": "El cliente de la mesa {table} confirma su asistencia desde WhatsApp."
     }
   },

@@ -106,6 +106,12 @@
           class="mt-2 px-3 py-1.5 rounded-lg border border-accent bg-transparent text-accent text-sm font-semibold hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
           @click="onAttend"
         >{{ $t('dinnerShow.attend', { table: unconfirmed.number }) }}</button>
+        <button
+          v-if="unconfirmed?.group.mustConfirm"
+          type="button"
+          class="mt-2 mr-2 px-3 py-1.5 rounded-lg border border-highlight bg-transparent text-highlight text-sm font-semibold hover:bg-highlight/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+          @click="onExpire"
+        >{{ $t('dinnerShow.expire') }}</button>
       </div>
     </div>
   </div>
@@ -114,7 +120,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { track } from '../../utils/analytics'
-import { attend, book, cancel, createRoom, depositFor, MAX_SIZE, MIN_SIZE, pendingTable, QUEUE_LIMIT } from './simulation'
+import { attend, book, cancel, createRoom, depositFor, expire, MAX_SIZE, MIN_SIZE, pendingTable, QUEUE_LIMIT } from './simulation'
 
 const ICON_CLASS =
   'absolute bottom-3 w-10 h-10 p-0 rounded-full bg-gray-900/80 border border-gray-200/60 text-gray-100 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-100'
@@ -157,6 +163,14 @@ const onCancel = (number) => {
   write(event)
   scene?.sync(room.value, { confirmed: event.type === 'promoted' ? number : undefined })
   trackAction('cancel')
+}
+
+const onExpire = () => {
+  const { number } = unconfirmed.value
+  const event = expire(room.value, unconfirmed.value)
+  write(event)
+  scene?.sync(room.value, { confirmed: event.type === 'expiredPromoted' ? number : undefined })
+  trackAction('expire')
 }
 
 const onAttend = () => write(attend(unconfirmed.value))
