@@ -12,8 +12,7 @@ function house(b, g) {
   box(g, [0.42, 1.25, 0.42], mats.bodyAlt, [-1.15, 2.95, -0.55])
   box(g, [0.56, 0.14, 0.56], mats.belt, [-1.15, 3.6, -0.55])
   // Fachada
-  box(g, [0.62, 1.05, 0.1], mats.accent, [-0.3, 0.7, 1.08])
-  ball(g, 0.05, mats.highlight, [-0.12, 0.68, 1.15], PLAIN)
+  box(g, [0.62, 1.05, 0.04], b.bulb, [-0.3, 0.7, 1.06], PLAIN) // luz tras la puerta, que va aparte (buildPlaces)
   box(g, [0.95, 0.1, 0.5], mats.highlight, [-0.3, 1.36, 1.25])
   pane(g, [0.42, 0.5], [-1.2, 1.05, 1.06])
   const attic = cylinder(g, [0.27, 0.27, 0.1, 20], mats.paper, [-0.7, 2.3, 1.07])
@@ -143,7 +142,7 @@ function lighthouse(b, g) {
   g.add(o)
   box(o, [1.8, 1.15, 1.5], mats.body, [0, 0.57, 0])
   gable(o, [1.8, 0.75, 1.5], mats.body, mats.accent, [0, 1.15, 0])
-  box(o, [0.5, 0.85, 0.08], mats.highlight, [0.45, 0.43, 0.77])
+  box(o, [0.5, 0.85, 0.04], bulb, [0.45, 0.43, 0.76], PLAIN) // luz tras la puerta, que va aparte (buildPlaces)
   pane(o, [0.5, 0.42], [-0.4, 0.62, 0.76])
   pane(o, [0.5, 0.42], [-0.91, 0.62, 0], -Math.PI / 2)
   // Rótulo con un sobre
@@ -211,12 +210,14 @@ function plant(b, g) {
 
 /**
  * Coloca los cuatro edificios. `size` es la caja que cubre el enlace HTML de cada uno
- * y `label` el punto donde se ancla su etiqueta, ambos en coordenadas del edificio.
+ * `label` el punto donde se ancla su etiqueta y `door` el punto por el que entra la cámara,
+ * los tres en coordenadas del edificio. `entry` ([giro, inclinación] en radianes, en el mundo) es el
+ * ángulo final de la cámara: esquiva lo que haya delante.
  */
 export function buildPlaces(b, scene) {
-  const { mats, bake, box, ticket } = b
+  const { mats, bake, box, ball, ticket } = b
   const places = {}
-  const put = (key, position, rotationY, size, label, ...makers) => {
+  const put = (key, position, rotationY, size, label, door, entry, ...makers) => {
     const group = new THREE.Group()
     makers.forEach((make) => make(b, group))
     bake(group)
@@ -224,12 +225,24 @@ export function buildPlaces(b, scene) {
     group.rotation.y = rotationY
     scene.add(group)
     group.updateMatrixWorld()
-    places[key] = { group, baseY: position[1], size: new THREE.Box3(new THREE.Vector3(...size[0]), new THREE.Vector3(...size[1])), label: new THREE.Vector3(...label) }
+    places[key] = { group, baseY: position[1], size: new THREE.Box3(new THREE.Vector3(...size[0]), new THREE.Vector3(...size[1])), label: new THREE.Vector3(...label), door, entry }
   }
-  put('about', [-5.9, 0.5, -0.8], 0.42, [[-1.9, 0, -1.2], [2.1, 2.9, 1.3]], [0.1, -0.5, 2.7], house)
-  put('projects', [0.2, 0.5, -4.6], 0.12, [[-3, 0, -1.2], [4, 3.2, 1.3]], [-0.7, 5, 0], workshop, stall)
-  put('contact', [6.1, 0.45, -1.7], -0.35, [[-1.8, 0, -1], [1.4, 5.8, 1.7]], [-0.1, -0.5, 2.5], lighthouse, mailbox)
-  put('ctx', [2.1, 0.12, 5.6], 0.16, [[-2.5, 0, -0.9], [2.5, 2.4, 1.4]], [0, -0.6, 2.1], plant)
+  put('about', [-5.9, 0.5, -0.8], 0.42, [[-1.9, 0, -1.2], [2.1, 2.9, 1.3]], [0.1, -0.5, 2.7], [-0.3, 0.75, 1.1], [0.42, 0.33], house)
+  put('projects', [0.2, 0.5, -4.6], 0.12, [[-3, 0, -1.2], [4, 3.2, 1.3]], [-0.7, 5, 0], [-0.95, 0.85, 0.9], [0.12, 0.23], workshop, stall)
+  put('contact', [6.1, 0.45, -1.7], -0.35, [[-1.8, 0, -1], [1.4, 5.8, 1.7]], [-0.1, -0.5, 2.5], [-0.3, 0.5, 1.7], [0.2, 0.42], lighthouse, mailbox)
+  put('ctx', [2.1, 0.12, 5.6], 0.16, [[-2.5, 0, -0.9], [2.5, 2.4, 1.4]], [0, -0.6, 2.1], [1.4, 1.15, 0.3], [0.16, 0.23], plant)
+
+  // Hojas de las puertas: fuera del edificio horneado, con el eje en el lado izquierdo
+  const hang = (key, [width, height], mat, knob, position) => {
+    const leaf = new THREE.Group()
+    box(leaf, [width, height, 0.08], mat, [width / 2, 0, 0])
+    ball(leaf, 0.05, knob, [width * 0.8, -0.02, 0.07], PLAIN)
+    leaf.position.set(...position)
+    places[key].group.add(leaf)
+    places[key].leaf = leaf
+  }
+  hang('about', [0.62, 1.05], mats.accent, mats.highlight, [-0.61, 0.7, 1.13])
+  hang('contact', [0.5, 0.85], mats.highlight, mats.paper, [-0.55, 0.43, 1.78])
 
   // Entradas que recorren la cinta del muelle
   const tickets = Array.from({ length: 4 }, () => {

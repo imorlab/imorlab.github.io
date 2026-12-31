@@ -8,6 +8,7 @@ import { buildPlaces } from './buildings'
 
 const TILT = THREE.MathUtils.degToRad(36)
 const MAX_TURN = 0.45
+const smooth = (t) => THREE.MathUtils.smootherstep(t, 0, 1)
 const NARROW = 640
 // Zona del mundo que debe caber en el hueco reservado, en unidades de escena.
 const WORLD = { target: new THREE.Vector3(0, 0.6, -0.4), width: 19.6, height: 13.6 }
@@ -125,7 +126,7 @@ export function createScene(stage, area, { reducedMotion = false, onProject = ()
   }
 
   // --- Cámara: el mundo se encuadra en `area`, aunque el lienzo ocupe toda la portada ---
-  const view = { turn: 0, goal: 0, target: WORLD.target.clone(), zoom: 1 }
+  const view = { turn: 0, goal: 0, tilt: TILT, target: WORLD.target.clone(), zoom: 1 }
   let flight = null
   let frameInfo = null
   function measure() {
@@ -140,12 +141,13 @@ export function createScene(stage, area, { reducedMotion = false, onProject = ()
     camera.setViewOffset(s.width, s.height, s.width / 2 - frameInfo.left - a.width / 2, s.height / 2 - frameInfo.top - ah / 2, s.width, s.height)
     wake()
   }
+  const baseScale = () => Math.min(frameInfo.aw / WORLD.width, frameInfo.ah / WORLD.height)
   const offset = new THREE.Vector3()
   function aim() {
-    const { h, aw, ah } = frameInfo
-    const pixelsPerUnit = Math.min(aw / WORLD.width, ah / WORLD.height) * view.zoom
+    const { h } = frameInfo
+    const pixelsPerUnit = baseScale() * view.zoom
     const distance = h / pixelsPerUnit / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-    camera.position.copy(view.target).add(offset.setFromSphericalCoords(distance, Math.PI / 2 - TILT, view.turn))
+    camera.position.copy(view.target).add(offset.setFromSphericalCoords(distance, Math.PI / 2 - view.tilt, view.turn))
     camera.near = Math.max(1, distance - 25)
     camera.far = distance + 40
     camera.lookAt(view.target)
@@ -198,10 +200,12 @@ export function createScene(stage, area, { reducedMotion = false, onProject = ()
       const { group, baseY } = places[key]
       group.scale.setScalar(1 + state[key].level * 0.07)
       group.position.y = baseY + state[key].level * 0.12
+      // Las puertas se entreabren al destacar el edificio y se abren del todo al entrar
+      if (places[key].leaf) places[key].leaf.rotation.y = -Math.max(state[key].level * 0.4, flight?.key === key ? smooth(flight.t * 1.6) * 1.9 : 0)
     }
     aim()
     renderer.render(scene, camera)
-    project()
+    if (!flight) project()
   }
 
   function tick(now) {
@@ -223,9 +227,12 @@ export function createScene(stage, area, { reducedMotion = false, onProject = ()
 
     if (flight) {
       flight.t = Math.min(1, flight.t + dt / flight.duration)
-      const k = flight.t * flight.t * (3 - 2 * flight.t)
+      // Arranca y frena despacio; encara la puerta un poco antes de llegar a ella
+      const k = smooth(flight.t * 1.15)
       view.target.lerpVectors(WORLD.target, flight.to, k)
-      view.zoom = 1 + k * 1.7
+      view.turn = view.goal = flight.turn + (flight.facing - flight.turn) * k
+      view.tilt = TILT + (flight.tilt - TILT) * k
+      view.zoom = flight.zoom ** smooth(flight.t)
       if (flight.t < 1) moving = true
     }
     draw()
@@ -268,9 +275,22 @@ export function createScene(stage, area, { reducedMotion = false, onProject = ()
       wake()
     },
     flyTo(key, duration) {
-      const { size, group } = places[key]
-      flight = { t: 0, duration, to: group.localToWorld(size.getCenter(new THREE.Vector3())) }
+      const { door, entry, group } = places[key]
+      flight = {
+        key,
+        t: 0,
+        duration,
+        to: group.localToWorld(new THREE.Vector3(...door)),
+        turn: view.turn,
+        facing: entry[0],
+        tilt: entry[1],
+        // Al llegar, una unidad de escena (la altura de una puerta) ocupa casi media pantalla
+        zoom: (window.innerHeight * 0.45) / baseScale()
+      }
       wake()
+      // Punto de la ventana donde queda la puerta: el centro del hueco de la isla
+      const { left, top, width } = area.getBoundingClientRect()
+      return { x: left + width / 2, y: top + frameInfo.ah / 2 }
     },
     dispose() {
       cancelAnimationFrame(frame)

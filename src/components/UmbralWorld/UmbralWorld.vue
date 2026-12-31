@@ -13,7 +13,7 @@
       class="relative mx-auto max-w-[90rem] min-h-[calc(100svh-4rem)] flex flex-col lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]"
     >
       <div
-        class="z-10 px-6 pt-6 sm:pt-12 lg:pl-12 lg:pr-0 self-center lg:self-end transition-opacity duration-300 motion-reduce:transition-none"
+        class="z-10 px-6 pt-6 sm:pt-12 lg:pl-12 lg:pr-0 self-center lg:self-end transition-opacity duration-700 motion-reduce:transition-none"
         :class="leaving && 'opacity-0'"
       >
         <slot />
@@ -95,7 +95,7 @@
 
       <!-- En escritorio, bajo el texto; en móvil, tras la isla, para que esta se vea sin desplazarse -->
       <div
-        class="z-10 px-6 pt-4 pb-10 lg:col-start-1 lg:row-start-2 lg:pt-8 lg:pl-12 lg:pr-0 transition-opacity duration-300 motion-reduce:transition-none"
+        class="z-10 px-6 pt-4 pb-10 lg:col-start-1 lg:row-start-2 lg:pt-8 lg:pl-12 lg:pr-0 transition-opacity duration-700 motion-reduce:transition-none"
         :class="leaving && 'opacity-0'"
       >
         <slot name="extra" />
@@ -105,7 +105,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { useLocalePath } from '../../composables/useLocalePath'
 
@@ -116,11 +116,13 @@ const PLACES = [
   { key: 'ctx', path: '/projects/2' },
   { key: 'contact', path: '/contact' }
 ]
-const FLIGHT = 0.75 // segundos
+const FLIGHT = 2 // segundos hasta cruzar la puerta
+const CURTAIN = 1 // de ellos, los últimos en que se cierra el telón
 const DRAG_THRESHOLD = 6 // píxeles
 
 const router = useRouter()
 const localePath = useLocalePath()
+const passThrough = inject('passThrough')
 
 const stageRef = ref(null)
 const areaRef = ref(null)
@@ -136,7 +138,7 @@ const active = computed(() => hovered.value || focused.value)
 
 let scene
 let observer
-let flightTimer
+let cancelPass
 let reducedMotion = false
 let unmounted = false
 let endDrag
@@ -180,9 +182,8 @@ const open = (event, key, path) => {
   hovered.value = null
   focused.value = null
   refresh()
-  scene.flyTo(key, FLIGHT)
-  // Temporizador propio: si el navegador frena los fotogramas, se navega igual.
-  flightTimer = setTimeout(go, FLIGHT * 1000)
+  const door = scene.flyTo(key, FLIGHT)
+  cancelPass = passThrough({ ...door, delay: (FLIGHT - CURTAIN) * 1000, duration: CURTAIN * 1000 }, go)
 }
 
 // Giro propio en vez de OrbitControls: este captura el puntero y los enlaces dejarían de recibir el clic.
@@ -258,7 +259,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   unmounted = true
   observer?.disconnect()
-  clearTimeout(flightTimer)
+  cancelPass?.()
   endDrag?.()
   scene?.dispose()
 })

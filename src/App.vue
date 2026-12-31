@@ -75,6 +75,7 @@
           <Transition
             name="fade"
             mode="out-in"
+            :duration="curtain?.covered ? 0 : undefined"
             @before-leave="beforeLeave"
             @enter="enter"
             @after-enter="afterEnter"
@@ -83,6 +84,7 @@
           </Transition>
         </RouterView>
       </main>
+      <PageCurtain ref="curtain" />
 
       <!-- Footer -->
       <footer class="bg-secondary py-6">
@@ -130,6 +132,7 @@ import ThemeSwitcher from './components/ThemeSwitcher.vue'
 import ChatBot from './components/ChatBot/ChatBot.vue'
 import HalftoneBackground from './components/HalftoneBackground.vue'
 import CookieBanner from './components/CookieBanner.vue'
+import PageCurtain from './components/PageCurtain.vue'
 import { useLocalePath } from './composables/useLocalePath'
 import { openConsentBanner } from './utils/consent'
 
@@ -139,6 +142,9 @@ const isDark = ref(true)
 // Estado del tema para componentes hijos (ChatBot)
 provide('isDark', isDark)
 const isMenuOpen = ref(false)
+// Telón entre páginas: lo usa la isla de la portada. Tapado no hace falta el fundido de salida.
+const curtain = ref(null)
+provide('passThrough', (...args) => curtain.value.pass(...args))
 
 const navItems = [
   { route: '/', label: 'nav.home' },
